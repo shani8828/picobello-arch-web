@@ -9,12 +9,12 @@ import Gantt from '../components/diagram/Gantt.astro';
 const milestones: [string, string, string][] = [
   ['M0', '5 Nov', 'Architecture review'],
   ['M1', '15 Nov', 'On localhost: staff log in with 2FA and see both houses and all 22 units'],
-  ['M2', '29 Nov', 'A Lodgify test booking appears in the Back Office within a minute; an owner reservation reaches Lodgify as a block; staging online'],
-  ['M3', '13 Dec', 'Every booking and owner charge is in the ledger; a Feratel test registration works (or the agreed manual fallback)'],
+  ['M2', '29 Nov', 'A Lodgify test booking appears in the Back Office within a minute; an owner booking for themselves or for friends reaches Lodgify as a block; staging online'],
+  ['M3', '13 Dec', 'Every booking and owner charge is in the ledger, with VAT rates from settings; both house websites on staging'],
   ['M4', '20 Dec', 'Apartments tab works, Archipex trial import done, production infrastructure ready'],
   ['M5', '5 Jan', 'Dress rehearsal passed on production, security self-check signed off, sign-off from Picobello'],
   ['M6', '10 Jan', 'Phase 1a live: bookings work in production; hypercare until 24 Jan'],
-  ['M7', '15 Apr', 'Phase 1b ready: guest journey incl. badges, tested on the existing holiday apartments'],
+  ['M7', '24 Apr', 'Phase 1b ready: check-in and guest cards open for the first arrivals on 1 May; guest journey incl. badges tested on the existing holiday apartments'],
 ];
 
 // Needed-by dates (arch/15). No delivery status yet, so the colour shows
@@ -26,17 +26,21 @@ const deps: [string, string, number][] = [
   ['Lodgify API key + test property', '16 Nov', 1],
   ['Google Cloud project and billing; Supabase project (Zurich, Pro + PITR)', '~20 Nov', 1],
   ['Worked contract examples (own-use rules)', '20 Nov', 1],
-  ['Feratel API access (Picobello sets it up)', '30 Nov', 2],
   ['Production Google Cloud project', '30 Nov', 2],
   ['Real fee values and texts for emails', '30 Nov', 2],
+  ['VAT rates and which guests have a different rate', '30 Nov', 2],
+  ['Per house: Lodgify booking widget code, website texts and photos, domain', '30 Nov', 2],
   ['AI provider account (Anthropic)', '30 Nov', 2],
   ['Archipex sample export; list of writable Lodgify fields', '14 Dec', 3],
   ['Image usage rights (both tourism offices)', '14 Dec', 3],
   ['Production keys for all systems', '28 Dec', 3],
+  ['Archipex final export, staff list, owners\' real email addresses', '31 Dec', 3],
   ['Final settings values', '4 Jan', 3],
   ['Staff available for training', '6-8 Jan', 3],
   ['Stripe keys (test + live), TWINT activation', '15 Jan', 3],
+  ['Feratel API access (Picobello sets it up)', '25 Jan', 3],
   ['SALTO / Immer AG API access + test site; emergency phone number and key-box codes', '1 Mar', 3],
+  ['Who takes over chats from the AI, and when', '15 Mar', 3],
 ];
 const regional: [string, string][] = [
   ['by 10 Nov', 'dataCycle test access, API study, list of categories (vision step 1)'],
@@ -64,17 +68,17 @@ const weeks: { w: string; d: string; m?: string; groups: [string, string[]][] }[
     ['Lodgify read', ['16 Nov recording day: test property, webhook to the tunnel, payloads recorded', 'Booking → stay mapping; stays list, detail, calendar']],
     ['Ledger core + Owner Portal shell', ['Ledger tables: append-only, entries sum to zero', 'Owner magic-link login, my units']],
   ] },
-  { w: 'W4', d: '23-29 Nov · rules, owner reservations, Lodgify write', m: 'M2', groups: [
-    ['Rule engine + Owner Portal', ['Own-use checks with reasons, quota, costs; 100 % tests with contract examples', 'Quota, calendar, reserve, my reservations, change / cancel with fee, balance, friends link']],
+  { w: 'W4', d: '23-29 Nov · rules, owner bookings, Lodgify write', m: 'M2', groups: [
+    ['Rule engine + Owner Portal', ['Own-use checks with reasons, quota, costs; 100 % tests with contract examples', 'Quota, calendar, book for themselves and for friends, my reservations, change / cancel with fee, balance, friends link']],
     ['Lodgify write + regional', ['Own-use block in the test property within 5 minutes; failure → retry + alert', 'Regional feed on real dataCycle data (flag off)']],
   ] },
   { w: 'WD', d: '23-27 Nov · first deploy: staging (in parallel to W4)', groups: [
     ['Before', ['Database host chosen (~20 Nov); Google Cloud staging project, Cloudflare token, GitHub environments, Sentry']],
     ['Deploy', ['One Dockerfile, one image: api, worker, migrate job; Workload Identity Federation', 'Merge to main deploys to staging; every first-deploy problem fixed here']],
   ] },
-  { w: 'W5', d: '30 Nov-11 Dec · ledger, Feratel, messaging, Today', m: 'M3', groups: [
-    ['Ledger complete', ['Every channel booking and owner charge posts balanced entries', 'Nightly balance check; reconciliation list']],
-    ['Feratel, emails, Back Office', ['Registrations or the agreed "registered in Deskline" fallback', 'Emails DE/EN through messaging; Today view; owner check-in if in Phase 1a']],
+  { w: 'W5', d: '30 Nov-11 Dec · ledger, VAT, messaging, websites', m: 'M3', groups: [
+    ['Ledger complete', ['Every channel booking and owner charge posts balanced entries; nightly balance check; reconciliation list', 'VAT rates from settings, never in code: a default per kind, a different rate per guest where needed, each from a date; the rate used is stored on every entry']],
+    ['Emails, Back Office, websites', ['Emails DE/EN through messaging; Today view', 'One landing page per house with its own Lodgify booking widget, on staging']],
   ] },
   { w: 'W6', d: '30 Nov-16 Dec · production platform (in parallel to W5)', groups: [
     ['Production infrastructure', ['Database HA, load balancer, Cloud Armor, certificates', 'Production deploy with approval; ZAP workflow; staging applied 7-9 Dec, production 14-16 Dec']],
@@ -85,17 +89,18 @@ const weeks: { w: string; d: string; m?: string; groups: [string, string[]][] }[
   ] },
   { w: 'W8', d: '14 Dec-4 Jan · hardening and go-live readiness', m: 'M5', groups: [
     ['Quality', ['Playwright E2E with accessibility checks and a phone viewport for every Phase 1a flow; permission matrix', 'API speed, UI states, headers and TLS; runbooks; delivery package']],
-    ['Production (28 Dec-4 Jan)', ['All build work merged by 23 Dec', 'Production keys, webhooks, unit mapping; ZAP and TLS on production']],
+    ['Production (28 Dec-4 Jan)', ['All build work merged by 23 Dec', 'Production keys, webhooks, unit mapping; ZAP and TLS on production; house websites on their domains', 'Real data in, dev data out (28-31 Dec): production starts empty, no demo seed; all test logins and test mailboxes removed; real data only from the Archipex final import and confirmed settings']],
   ] },
   { w: 'G', d: '5-10 Jan · go-live', m: 'M6', groups: [
-    ['Go-live', ['Final settings, dress rehearsal, Archipex final import (cutoff 31.12)', 'Owner invitations on 8 Jan; live on 10 Jan; hypercare until 24 Jan']],
+    ['Go-live', ['Final settings, production on real data only, dress rehearsal, Archipex final import (cutoff 31.12)', 'Owner invitations on 8 Jan; live on 10 Jan; hypercare until 24 Jan']],
     ['Delivery package', ['Live URLs; architecture docs (as built), ADRs, runbooks', 'Access handed to Picobello / Bernis; known limitations + Phase 2 plan']],
   ] },
-  { w: 'Phase 1b', d: '11 Jan-15 Apr · guest journey (first guests ~May)', m: 'M7', groups: [
-    ['P1 Guest App (11-31 Jan)', ['PWA on the existing stay link; home, arrival info, DE/FR/EN', 'Invitations 3 days before arrival; "Today" feed on 15-31 Jan']],
-    ['P2 Check-in + guest cards (1-14 Feb)', ['Online check-in, companions, consents; guest cards from Feratel', 'ID deletion job; owner check-in here if not in 1a; second ZAP scan']],
-    ['P3 Payments + changes (15 Feb-7 Mar)', ['Stripe: friends pay, extra persons, refunds; all into the ledger', 'Night holds, extensions, date changes, late check-in / check-out']],
-    ['P4 SALTO + full test (8 Mar-15 Apr)', ['Badges and dispenser (8-28 Mar)', 'Full journey on existing apartments with real bookings; M7 sign-off']],
+  { w: 'Phase 1b', d: '11 Jan-24 Apr · guest journey (first stays 1 May)', m: 'M7', groups: [
+    ['P1 Guest App (11-31 Jan)', ['PWA on the existing stay link; home, arrival info, DE/FR/EN', 'Invitation with the check-in link 7 days before arrival; "Today" feed on 15-31 Jan']],
+    ['P2 Feratel, check-in + guest cards (1-21 Feb)', ['Feratel registrations; online check-in, companions, consents; guest card issued at check-in', 'Owner check-in in the Owner Portal; stays booked since January registered; ID deletion job; second ZAP scan']],
+    ['P3 Payments + changes (22 Feb-14 Mar)', ['Stripe: friends pay, extra persons, refunds; all into the ledger', 'Night holds, extensions, date changes, late check-in / check-out']],
+    ['P4 SALTO (15 Mar-4 Apr)', ['Badges and dispenser process', 'Check-in and guest cards tested on existing apartments from March']],
+    ['P5 Chat + full test (5-24 Apr)', ['Chat in the Guest App: AI answers, handover to a person in the Back Office (target April; earlier if time allows)', 'Full journey on existing apartments with real bookings; M7 sign-off on 24 Apr']],
   ] },
 ];
 
@@ -109,48 +114,51 @@ const dod = [
 ];
 const golive: { t: string; d: string; tone: string; items: string[] }[] = [
   { t: 'January', d: '10 Jan 2027 · everything for bookings', tone: 'now', items: [
-    'Bookings from Airbnb, Booking, website etc. via Lodgify; cancellations free the dates',
-    'Owner Portal: login, calendar, quota, own-use and friends reservations with the contract rules, change / cancel with fee, account balance',
-    'Owner check-in in the portal; friends\' costs charged to the owner account until in-app payment',
+    'Bookings from Airbnb, Booking, the house websites etc. via Lodgify; cancellations free the dates',
+    'Two house websites: one landing page per house with its own Lodgify booking widget; the houses stay separate, also in accounting',
+    'Owner Portal: login, calendar, quota, bookings for themselves and for friends (friends link) with the contract rules, change / cancel the bookings they made with fee, account balance',
+    'Friends\' costs charged to the owner account until in-app payment',
     'Back Office: Today, stays, calendar, owners, settings, users, integrations, audit log',
     'Apartments tab: listing content per channel, sync to Lodgify',
-    'Feratel connection (Picobello\'s API)',
-    'Ledger: every booking and owner charge from the first live booking',
+    'Ledger: every booking and owner charge from the first live booking; VAT rates configurable, per guest where needed',
     'Archipex import at cutoff 31.12; owner emails; security self-check',
   ] },
-  { t: 'Before the first guests', d: 'ready by 15 Apr · guests from ~May', tone: 'next', items: [
-    'Guest App: invitation link, arrival info, online check-in, guest cards',
+  { t: 'Before the first stays', d: 'ready by 24 Apr · first stays 1 May', tone: 'next', items: [
+    'Guest App: invitation link, arrival info',
+    'Feratel connection; online check-in opens 7 days before arrival; guest card issued at check-in; owner check-in in the Owner Portal',
     'Payments in the app: friends pay, extra persons, extensions, date changes, refunds (into the ledger)',
     'Extensions with room choice, guest detail edits, late check-in / check-out',
     'SALTO badges and the dispenser process',
+    'Chat: AI answers, handover to a person (target April, earlier if time allows)',
     '"Today" regional feed for guests',
     'Full test on existing holiday apartments with real bookings',
   ] },
-  { t: 'Later', d: 'Phase 2 · from April 2027', tone: 'later', items: [
-    'Accounting settlement: owner statements, payouts, bank import, Bexio, VAT, tourist-tax reconciliation, ZWG report',
-    'WhatsApp, cleaning (PicobelloAI), repairs + DocuSign',
-    'Partner offers (ski pass, half board), reviews',
-    'MCP server and "Ask me" chat (architecture ready now)',
+  { t: 'Later', d: 'Phase 2 · from May 2027', tone: 'later', items: [
+    'Accounting settlement: owner statements, payouts, bank import, Bexio, VAT report, tourist-tax reconciliation, ZWG report',
+    'Repairs: tradespeople, caretaker, reporting broken things, approvals + DocuSign (earlier if time allows)',
+    'WhatsApp, cleaning (PicobelloAI); partner offers (ski pass, half board), reviews',
+    'MCP server and voice requests (architecture ready now)',
+    'Not needed: snow and ice forecast, automatic winter service orders (later or never)',
   ] },
 ];
 const slips = [
   'Regional feed (dataCycle, weather, AI)',
   'M2 demo on staging → demo from localhost instead',
-  'Owner check-in → by hand in Deskline until P2',
   'Back Office polish and the Today view → into W8',
   'Account lockout → before M5 at the latest',
   'Apartments push → "copy and confirm" only',
-  'Real Feratel adapter → M3 through the fallback, adapter finished before 28 Dec',
+  'House websites → each house links to its Lodgify booking page until the landing page is ready',
   'Archipex trial → W8 (final import on 31 Dec stays fixed)',
+  'Phase 1b: chat → after April (a target, not a must); check-in, guest cards and badges by 24 Apr never move',
 ];
 const urg = ['', 'urgent', 'soon', 'later'];
 const urgLabel = ['', 'by mid-Nov', 'by early Dec', 'mid-Dec or later'];
 ---
-<Takeaway>Bookings go live on Sunday 10 January 2027, built locally first and in waves that each end in something Picobello can see working; staging is online by the end of November. The guest journey follows by 15 April, tested on real bookings before the first guests arrive around May.</Takeaway>
+<Takeaway>Bookings go live on Sunday 10 January 2027, built locally first and in waves that each end in something Picobello can see working; staging is online by the end of November. The guest journey follows by 24 April, when online check-in opens for the first stays on 1 May, tested on real bookings before that.</Takeaway>
 
 <div class="block">
   <h3 class="block-title">Gantt · waves from 5 Nov to 10 Jan, then Phase 1b</h3>
-  <Figure label="Gantt chart of the build waves from 5 Nov 2026 to the bookings go-live on 10 Jan 2027, then Phase 1b to 15 Apr" minWidth={960}>
+  <Figure label="Gantt chart of the build waves from 5 Nov 2026 to the bookings go-live on 10 Jan 2027, then Phase 1b to 24 Apr" minWidth={960}>
     <Gantt label="Phase 1 timeline" />
   </Figure>
 </div>
@@ -209,8 +217,8 @@ const urgLabel = ['', 'by mid-Nov', 'by early Dec', 'mid-Dec or later'];
       <h3 class="block-title after">After go-live · 11 Jan onwards</h3>
       <ul class="list">
         <li><b>Hypercare until 24 Jan:</b> daily check of integrations, failed jobs and ledger balance; fast fixes. Phase 1b starts with less capacity meanwhile.</li>
-        <li><b>Phase 1b</b> (11 Jan to 15 Apr): the guest journey, tested on existing holiday apartments before the first guests (~May).</li>
-        <li><b>Phase 2</b> (from April 2027): accounting settlement (statements, bank, Bexio, VAT, tourist-tax reconciliation, ZWG report), WhatsApp, cleaning (PicobelloAI), repairs + DocuSign, partner offers (ski pass, half board).</li>
+        <li><b>Phase 1b</b> (11 Jan to 24 Apr): the guest journey and the chat, tested on existing holiday apartments before check-in opens for the first stays (1 May).</li>
+        <li><b>Phase 2</b> (from May 2027): accounting settlement (statements, bank, Bexio, VAT report, tourist-tax reconciliation, ZWG report), repairs (tradespeople, caretaker, reporting broken things) + DocuSign, WhatsApp, cleaning (PicobelloAI), partner offers (ski pass, half board).</li>
       </ul>
       <h3 class="block-title after">If a wave runs late, this moves first</h3>
       <ol class="list">{slips.map((t) => <li>{t}</li>)}</ol>

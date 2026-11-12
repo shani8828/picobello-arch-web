@@ -13,8 +13,8 @@ const palettes: { name: string; note: string; sw: [string, string, string, boole
     ['sun-500', '#FFB020', 'high season, quota bars'], ['sun-50', '#FFF7E6', 'high-season band'], ['glacier-500', '#00B8D9', 'charts, accents'],
     ['violet-600', '#6D4AE0', 'own-use stays', true], ['violet-300', '#B9A6F7', 'friends stays'], ['violet-50', '#F3F0FF', 'own-use areas'] ] },
   { name: 'Neutrals · Snow & Stone', note: 'About 90 % of every screen', sw: [
-    ['ink', '#0E1A2B', 'main text, headings', true], ['ink-muted', '#475467', 'secondary text, labels', true], ['ink-faint', '#98A2B3', 'placeholders, disabled'], ['line', '#E4E9F0', 'borders, dividers'],
-    ['line-strong', '#CBD3DE', 'table header border'], ['surface', '#FFFFFF', 'cards, inputs'], ['surface-2', '#F3F6FA', 'panels, sidebar'], ['snow', '#F7F9FC', 'page background'] ] },
+    ['ink', '#0E1A2B', 'main text, headings', true], ['ink-muted', '#475467', 'secondary text, labels', true], ['ink-faint', '#98A2B3', 'placeholders, disabled'], ['line', '#E6EAF0', 'hairline borders, dividers'],
+    ['line-strong', '#CBD3DE', 'strong separators'], ['surface', '#FFFFFF', 'cards, inputs, sidebar'], ['surface-2', '#F3F6FA', 'quiet fills'], ['canvas', '#F3F5F9', 'page bg, Back Office + Owner'], ['snow', '#F7F9FC', 'page bg, Guest App'] ] },
 ];
 const semantic: [string, string, string, string, string][] = [
   ['success', '#0B7A3B', '#E8F8EE', '#12A150', 'paid, checked in, in sync, ready'],
@@ -48,7 +48,7 @@ const avoid: [string, string][] = [
   ['Purple-blue gradients, glowing blobs, glassmorphism', 'Flat, confident colour; at most one subtle gradient (photo overlay)'],
   ['Hero section + 3 identical feature cards with emoji / icons in circles', 'Real content first: the guest sees their stay, dates and next step'],
   ['Emojis as icons', 'One icon family (Lucide), same stroke and size everywhere'],
-  ['Everything rounded-2xl with big shadows', 'One radius family (6 / 10 / 14 / 20) and borders before shadows'],
+  ['Everything rounded-2xl with big, heavy shadows', 'One radius family; hairline border + barely visible, diffuse shadow'],
   ['Grey text on grey, faded colours', 'Strong ink text; soft tints only for backgrounds; vivid for emphasis'],
   ['Centred everything', 'Left-aligned text, clear grid, aligned edges and baselines'],
   ['Lorem ipsum / "Welcome to our platform"', 'Real copy: "Your badge is ready. Collect it at the machine next to the entrance."'],
@@ -56,11 +56,11 @@ const avoid: [string, string][] = [
   ['Same spacing everywhere', 'Deliberate rhythm: tight inside groups, generous between groups'],
   ['Spinners for everything', 'Skeletons shaped like the real layout; optimistic updates'],
   ['Random colours for categories', 'Every colour has a defined meaning'],
-  ['Decorative motion', 'Motion only for feedback, 150-200 ms'],
+  ['Decorative motion, bouncing, loops', 'Calm motion with a job: feedback 150-200 ms; page opening settles in top to bottom, done in under 1 s'],
 ];
 
 const contrast: [string, string, string][] = [
-  ['ink on white', '17.5:1', 'AAA'], ['ink-muted on white', '7.7:1', 'AAA'], ['ink-muted on snow', '7.3:1', 'AAA'],
+  ['ink on white', '17.5:1', 'AAA'], ['ink-muted on white', '7.7:1', 'AAA'], ['ink-muted on snow', '7.3:1', 'AAA'], ['ink-muted on canvas', '7.1:1', 'AAA'],
   ['white on primary-600 (button)', '5.2:1', 'AA'], ['white on primary-700 (hover)', '6.5:1', 'AA'], ['white on primary-800 (pressed)', '8.4:1', 'AAA'],
   ['primary-600 link on white', '5.2:1', 'AA'], ['primary-600 on primary-50', '4.8:1', 'AA'], ['accent-700 on white', '5.8:1', 'AA'], ['accent-700 on accent-50', '5.3:1', 'AA'],
   ['ink on accent-500', '6.2:1', 'AA'], ['ink on sun-500', '9.6:1', 'AAA'], ['ink on glacier-500', '7.4:1', 'AAA'], ['violet-600 on white', '5.7:1', 'AA'],
@@ -186,12 +186,12 @@ const fam = (f: string) => (f === 'head' ? 'var(--font-head)' : 'var(--font-body
       <div class="spaces">{[4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80].map((n) => <div><i style={`width:${n}px`}></i><span class="mono">{n}</span></div>)}</div>
     </div>
     <div class="card">
-      <span class="eyebrow">Radius family</span>
-      <div class="radii">{[['6', 'chips, tags'], ['10', 'buttons, inputs'], ['14', 'cards, panels'], ['20', 'sheets, modals'], ['full', 'pills, avatars']].map(([r, u]) => <div><i style={`border-radius:${r === 'full' ? '999px' : r + 'px'}`}></i><b class="mono">{r}</b><span>{u}</span></div>)}</div>
+      <span class="eyebrow">Radius family · Back Office + Owner</span>
+      <div class="radii">{[['8', 'chips, tags (Guest 6)'], ['10', 'buttons, inputs'], ['16', 'cards, panels (Guest 14)'], ['20', 'sheets, modals'], ['full', 'pills, avatars, segments']].map(([r, u]) => <div><i style={`border-radius:${r === 'full' ? '999px' : r + 'px'}`}></i><b class="mono">{r}</b><span>{u}</span></div>)}</div>
     </div>
     <div class="card">
-      <span class="eyebrow">Elevation · borders do most of the work</span>
-      <div class="elev">{[['0', '1 px border, no shadow'], ['1', 'cards (Guest / Owner)'], ['2', 'popovers, raised'], ['3', 'modals, sheets']].map(([l, u]) => <div class={`e e${l}`}><b>level {l}</b><span>{u}</span></div>)}</div>
+      <span class="eyebrow">Elevation · hairline + soft, diffuse shadow</span>
+      <div class="elev">{[['0', '1 px border, no shadow'], ['1', 'cards, tables, sidebar'], ['2', 'hover lift, toasts, popovers'], ['3', 'modals']].map(([l, u]) => <div class={`e e${l}`}><b>level {l}</b><span>{u}</span></div>)}</div>
     </div>
   </div>
 </div>
@@ -344,10 +344,10 @@ const fam = (f: string) => (f === 'head' ? 'var(--font-head)' : 'var(--font-body
   <h3 class="block-title">Style per app</h3>
   <div class="grid grid-3 perapp">
     <div class="card"><b>Guest App</b><p>Photo-led, snow background, large type, one vivid primary button per screen, bottom navigation, cards, alpenglow moments for welcome / success.</p></div>
-    <div class="card"><b>Owner Portal</b><p>Same bright style, calendar-centred, medium density, big confident numbers.</p></div>
-    <div class="card"><b>Back Office</b><p>Neutral stone background, compact tables, left sidebar, vivid colour only for status and actions.</p></div>
+    <div class="card"><b>Owner Portal</b><p>Calm &amp; soft: white cards on a cool canvas, soft shadows, top-to-bottom page opening; calendar-centred, medium density, big confident numbers.</p></div>
+    <div class="card"><b>Back Office</b><p>Calm &amp; soft: white cards on a cool canvas, compact tables, sidebar that collapses to an icon rail, top-to-bottom page opening; vivid colour only for status and actions.</p></div>
   </div>
-  <p class="note">Formatting: money "CHF 1'234.50" (de-CH); dates de-CH "Sa, 10.07.2027", fr-CH "sam. 10.07.2027", en "Sat, 10 Jul 2027"; 24 h times; Swiss German spelling (ss, no ß), formal "Sie". Motion 150-200 ms ease-out, off with reduced motion. Icons: Lucide, 1.75 px stroke.</p>
+  <p class="note">Formatting: money "CHF 1'234.50" (de-CH); dates de-CH "Sa, 10.07.2027", fr-CH "sam. 10.07.2027", en "Sat, 10 Jul 2027"; 24 h times; Swiss German spelling (ss, no ß), formal "Sie". Motion 150-200 ms ease-out (Back Office and Owner Portal: page content settles in top to bottom in under 1 s), off with reduced motion. Guest App keeps its own look for now; brand colours are the same in all apps. Icons: Lucide, 1.75 px stroke.</p>
 </div>
 
 <style>
@@ -439,9 +439,9 @@ const fam = (f: string) => (f === 'head' ? 'var(--font-head)' : 'var(--font-body
   .e b { font-weight: 600; font-size: 14px; }
   .e span { color: var(--ink-muted); }
   .e0 { border: 1px solid var(--line); }
-  .e1 { box-shadow: var(--e-1); border: 1px solid var(--line); }
-  .e2 { box-shadow: var(--e-2); }
-  .e3 { box-shadow: var(--e-3); }
+  .e1 { box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 4px 16px -6px rgba(16,24,40,.06); border: 1px solid var(--line); }
+  .e2 { box-shadow: 0 2px 4px rgba(16,24,40,.04), 0 12px 28px -8px rgba(16,24,40,.1); }
+  .e3 { box-shadow: 0 24px 64px -16px rgba(16,24,40,.22); }
 
   .sheet { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); }
   @media (max-width: 1023px) { .sheet { grid-template-columns: 1fr; } }

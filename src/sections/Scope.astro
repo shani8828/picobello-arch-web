@@ -20,25 +20,26 @@ const roles = [
 ];
 
 const phase1a = [
-  'Owner magic link / passkey', 'Owner calendar', 'Own-use quota', 'Own-use reservation with rule check', 'Booking for friends',
+  'Owner magic link / passkey', 'Owner calendar', 'Own-use quota', 'Own-use booking with rule check', 'Booking for friends (friends link)',
   'Cancel / change (CHF 50 fee)', 'Owner account balance', 'Today view', 'Stays + timeline', 'Apartments / listing editor',
   'Channel sync + "What\'s missing"', 'Owners and ownerships', 'Settings with valid-from', 'Integrations page', 'Audit log',
-  'Archipex import', 'Feratel connection', 'Ledger from first live booking', 'Webhooks stored + retried',
+  'Archipex import', 'Ledger from first live booking', 'VAT rates from settings, per guest', 'Webhooks stored + retried',
+  'Two house websites with the Lodgify booking widget',
 ];
 const phase1b = [
-  'Personal guest link', 'DE / FR / EN', 'Pre-arrival info + Maps link', 'Online check-in', 'Digital guest cards',
+  'Personal guest link', 'DE / FR / EN', 'Pre-arrival info + Maps link', 'Feratel connection', 'Online check-in (opens 7 days before)', 'Guest cards at check-in',
   'Badge access (SALTO)', 'Extra persons payment', 'Extend stay', 'Edit guest details', 'Change / shorten dates', 'Late check-in / check-out requests',
-  'Link locked after departure', 'Friends pay in check-in', 'Owner check-in (per-stay tax)',
+  'Link locked after departure', 'Friends pay in check-in', 'Owner check-in (per-stay tax)', 'Chat: AI + handover to a person',
 ];
 const phase2 = [
-  'WhatsApp messaging', 'Repairs: tickets, quotes, approval > CHF 500, DocuSign', 'Cleaning via PicobelloAI 2.0',
-  'Half-year owner statements (PDF), payouts', 'Bank import (camt.053/054)', 'Bexio export, VAT 3.8 % / 8.1 %',
+  'WhatsApp messaging', 'Repairs: broken-things reports, tradespeople, caretaker, approval > CHF 500, DocuSign', 'Cleaning via PicobelloAI 2.0',
+  'Half-year owner statements (PDF), payouts', 'Bank import (camt.053/054)', 'Bexio export per house, VAT report',
   'Tourist-tax reconciliation with Feratel', 'ZWG report (PDF)', 'Partner offers, reviews',
 ];
 
 const stories: { group: string; items: [string, string][] }[] = [
   { group: 'Guest', items: [
-    ['G-1', 'I get a personal link 3 days before arrival (immediately if I book short-notice) and can open the Guest App without an account.'],
+    ['G-1', 'I get a personal link 7 days before arrival (immediately if I book short-notice) and can open the Guest App without an account.'],
     ['G-2', 'I see the app in my booking language (DE/FR/EN) and can switch.'],
     ['G-3', 'I see pre-arrival info: address with a Google Maps link, parking, check-in from 16:00, Wi-Fi, house rules.'],
     ['G-4', 'I do the online check-in once: my data is prefilled from the booking, I add companions with birth dates, arrival time, and optional marketing consent (separate checkbox).'],
@@ -51,6 +52,7 @@ const stories: { group: string; items: [string, string][] }[] = [
     ['G-10', 'I can request a late check-in or late check-out; Picobello answers in the app (needs approval because of cleaning).'],
     ['G-11', 'My link stops working after departure (data protection).'],
     ['G-12', 'On the home screen I see "Today · picked for you": regional offers chosen for my situation (weather, day of stay, family / couple), in my language. From dataCycle, live 15–31 Jan 2027.'],
+    ['G-13', 'I can ask questions in a chat in the app. The AI answers first; if it cannot help or I ask for a person, the chat goes to Picobello staff (target April 2027).'],
   ] },
   { group: 'Friend of owner', items: [
     ['F-1', 'I get the same personal link and Guest App as a guest.'],
@@ -63,7 +65,7 @@ const stories: { group: string; items: [string, string][] }[] = [
     ['O-2', 'I see the calendar of my unit: guests, own use, friends, free.'],
     ['O-3', 'I see my own-use quota: days used / 120 per year, high season days used / 40, weeks per high season used / 3.'],
     ['O-4', 'I reserve own use for myself/family: the app checks the rules instantly and explains any rejection; a confirmed reservation blocks the apartment in Lodgify within 5 minutes.'],
-    ['O-5', 'If my tourist-tax mode is "per stay", I do the check-in in the portal (link by email 3 days before arrival) and receive the guest card there, under "More"; owners never use the Guest App (live from January). Its cost is charged to my account. If my mode is "yearly flat", nothing else happens.'],
+    ['O-5', 'If my tourist-tax mode is "per stay", I do the check-in in the portal (link by email 7 days before arrival) and receive the guest card there, under "More"; owners never use the Guest App (live by 24 Apr, for stays from 1 May). Its cost is charged to my account. If my mode is "yearly flat", nothing else happens.'],
     ['O-6', 'I book for friends: I enter their name and contact and choose "I cover the costs" or "friends pay". I copy the Guest App link for them and share it; a new link switches the old one off.'],
     ['O-7', 'I can cancel or change my reservations (CHF 50 fee if less than 90 days before arrival). Costs already paid for friends (tourist tax, cleaning, linen) go back to whoever paid them, minus the CHF 50.'],
     ['O-8', 'I see my running account balance (charges and, later, income).'],
@@ -131,7 +133,7 @@ const months = [
       <span class="col-title small">1a · ~10 Jan 2027 · bookings</span>
       <div class="chips">{phase1a.map((c) => <span class="chip chip-soft">{c}</span>)}</div>
       <div class="p3">
-        <span class="col-title small">1b · by 15 Apr · first guests ~May</span>
+        <span class="col-title small">1b · by 24 Apr · first stays 1 May</span>
         <div class="chips">{phase1b.map((c) => <span class="chip chip-soft">{c}</span>)}</div>
       </div>
       <div class="p3">
@@ -145,7 +147,7 @@ const months = [
       </div>
     </section>
     <section class="col">
-      <header><span class="col-title">Phase 2</span><span class="col-meta">April 2027 · designed now</span><span class="count tnum">{phase2.length}</span></header>
+      <header><span class="col-title">Phase 2</span><span class="col-meta">from May 2027 · designed now</span><span class="count tnum">{phase2.length}</span></header>
       <div class="chips">{phase2.map((c) => <span class="chip">{c}</span>)}</div>
       <div class="p3">
         <span class="col-title small">Phase 3 · later</span>
@@ -154,14 +156,14 @@ const months = [
     </section>
     <section class="col col-no">
       <header><span class="col-title">Not needed</span><span class="count tnum">1</span></header>
-      <div class="chips"><span class="chip chip-muted chip-strike">Snow clearing / winter service</span></div>
+      <div class="chips"><span class="chip chip-muted chip-strike">Snow / ice forecast, winter service orders</span></div>
     </section>
   </div>
 </div>
 
 <div class="block">
   <h3 class="block-title">Timeline</h3>
-  <Figure label="Timeline from the architecture review on 5 Nov 2026: bookings live 10 Jan, guest journey ready 15 Apr, Phase 2 from April 2027" minWidth={760}>
+  <Figure label="Timeline from the architecture review on 5 Nov 2026: bookings live 10 Jan, guest journey ready 24 Apr, first stays 1 May, Phase 2 from May 2027" minWidth={760}>
     <svg viewBox="0 0 1120 170" xmlns="http://www.w3.org/2000/svg">
       {months.map((mo) => (
         <g>
@@ -187,16 +189,16 @@ const months = [
         <path d={`M${xd(0, 10)} 89 l11 11 -11 11 -11 -11z`} fill="var(--accent-500)" stroke="var(--surface)" stroke-width="2" />
         <text x={xd(0, 10)} y="30" class="tl-date" text-anchor="middle">~10 Jan 2027</text>
         <text x={xd(0, 10)} y="50" class="tl-what" text-anchor="middle">Bookings live</text></g>
-      <g class="tl-mark"><circle cx={xd(3, 15)} cy="100" r="7" fill="var(--surface)" stroke="var(--primary-600)" stroke-width="2" />
-        <text x={xd(3, 15)} y="30" class="tl-date" text-anchor="middle">15 Apr 2027</text>
-        <text x={xd(3, 15)} y="50" class="tl-what" text-anchor="middle">Guests ready · Phase 2</text></g>
+      <g class="tl-mark"><circle cx={xd(3, 24)} cy="100" r="7" fill="var(--surface)" stroke="var(--primary-600)" stroke-width="2" />
+        <text x={xd(3, 24) + 10} y="30" class="tl-date" text-anchor="end">24 Apr 2027</text>
+        <text x={xd(3, 24) + 10} y="50" class="tl-what" text-anchor="end">Check-in opens · stays 1 May</text></g>
     </svg>
   </Figure>
 </div>
 
 <div class="block">
   <h3 class="block-title">User stories, Phase 1</h3>
-  <p class="block-sub">All are must-haves. Owner, back office and system stories go live ~10 Jan 2027 (1a); guest and friend stories are ready by 15 Apr (1b). Open a group to read its stories.</p>
+  <p class="block-sub">All are must-haves. Owner, back office and system stories go live ~10 Jan 2027 (1a); guest and friend stories and the owner check-in are ready by 24 Apr (1b), for the first stays on 1 May. Open a group to read its stories.</p>
   {stories.map((g, i) => (
     <details class="disclose" open={i === 0 ? true : undefined}>
       <summary>{g.group}<span class="count">{g.items.length} stories</span><Icon name="chevron-right" size={18} class="chev" /></summary>

@@ -99,7 +99,7 @@ const groups: { key: string; name: string; auth: string; eps: Ep[] }[] = [
   ] },
   { key: 'internal', name: 'Internal', auth: 'Google OIDC token from Cloud Scheduler', eps: [
     ['POST', '/internal/cron/lodgify-reconcile', 'nightly 02:00'],
-    ['POST', '/internal/cron/send-invites', 'every 15 min (3 days before arrival)'],
+    ['POST', '/internal/cron/send-invites', 'every 15 min (7 days before arrival; check-in opens)'],
     ['POST', '/internal/cron/expire-holds', 'every 5 min'],
     ['POST', '/internal/cron/retention', 'nightly: delete ID data after legal period, lock ended stay links'],
     ['POST', '/internal/cron/stripe-reconcile', 'nightly'],

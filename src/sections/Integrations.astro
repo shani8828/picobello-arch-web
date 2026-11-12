@@ -30,7 +30,7 @@ const cards: Card[] = [
     out: 'Per stay after check-in: dates, unit/address, each person with name, birth date, nationality, tax category; updates and cancellations',
     inn: 'Registration id; per person: card number, QR / barcode payload, validity, download link or wallet pass (shown as returned)',
     trigger: 'CheckInCompleted, StayChanged, StayCancelled',
-    auth: 'Picobello has a Feratel API and sets it up (needed in January). Deskline 3.0 "VT PMS Web Services", likely SOAP/XML; company no, municipality codes, credentials',
+    auth: 'Picobello has a Feratel API and sets it up (needed by 25 Jan for Phase 1b; first stays 1 May, check-in and guest card up to 7 days before arrival). Deskline 3.0 "VT PMS Web Services", likely SOAP/XML; company no, municipality codes, credentials',
     fallback: 'Retry with backoff; then staff registers in Deskline and marks it "done manually"',
     verify: ['everything in this section'] },
   { name: 'SALTO KS', icon: 'key-round', role: 'Time-limited badge access: the badge is the key. Collected at the SALTO dispenser (guests enter a code), no staff needed; via Immer AG. Ready before the first arrivals, not needed in January',
@@ -95,7 +95,7 @@ const cellText: Record<Cell, string> = { auto: 'auto', partly: 'partly', manual:
 const cellIcon: Record<Cell, string> = { auto: 'check', partly: 'circle-dashed', manual: 'pencil', unknown: 'circle-help' };
 
 const p2: [string, string][] = [
-  ['WhatsApp', 'Meta WhatsApp Cloud API: templates outbound, 24 h session for replies; second channel in messaging. Direct Meta vs Lodgify inbox decided in April.'],
+  ['WhatsApp', 'Meta WhatsApp Cloud API: templates outbound, 24 h session for replies; second channel in messaging. Direct Meta vs Lodgify inbox decided in Phase 2.'],
   ['PicobelloAI', 'REST both ways: cleaning orders on StayCreated / Changed / Cancelled; done + time + photos and monthly costs back.'],
   ['Bank', 'ISO 20022 camt.053 (daily) / camt.054 (notifications) as file upload or EBICS; matched to the ledger.'],
   ['Bexio', 'Bexio REST API (OAuth 2.0): manual journal entries and documents per money circle, monthly.'],

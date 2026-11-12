@@ -73,7 +73,7 @@ const tables: { m: string; rows: [string, string][] }[] = [
   { m: 'ledger', rows: [
     ['accounts', 'id, house_id, money_circle (owner_rental | stweg | picobello), kind, unit_id, person_id, name'],
     ['ledger_transactions', 'id, house_id, occurred_at, recorded_at, type, description, source, source_ref, stay_id, payment_request_id, raw_event_id, reverses_transaction_id'],
-    ['ledger_entries', 'id, transaction_id, account_id, amount_rappen (signed), vat_rate_bp (380 = 3.8 %), vat_amount_rappen · entries of one transaction sum to 0 · no UPDATE / DELETE'],
+    ['ledger_entries', 'id, transaction_id, account_id, unit_id (the unit the line is about, if any: statements per unit), amount_rappen (signed), vat_rate_bp (380 = 3.8 %), vat_amount_rappen · entries of one transaction sum to 0 · no UPDATE / DELETE'],
   ] },
   { m: 'guestcard · access', rows: [
     ['feratel_registrations', 'id, stay_id, status (pending, sent, accepted, failed, cancelled), feratel_ref, sent_at, last_error'],
@@ -204,7 +204,7 @@ const phase2 = ['cleaning_orders', 'tickets', 'ticket_events', 'quotes', 'approv
     </details>
   ))}
   <div class="p2">
-    <p><strong>Reserved for Phase 2</strong> (designed now, created in April). They join on existing Phase 1 keys, so April adds tables and changes none.</p>
+    <p><strong>Reserved for Phase 2</strong> (designed now, created from May). They join on existing Phase 1 keys, so Phase 2 adds tables and changes none.</p>
     <div class="chips">{phase2.map((t) => <span class="chip chip-muted mono">{t}</span>)}</div>
   </div>
 </div>

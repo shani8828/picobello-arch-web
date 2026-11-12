@@ -13,7 +13,7 @@ export const decisions: Decision[] = [
     ['Easy to extend later', '+++ (modules + events)', '++', '- (grows into a tangle)'],
     ['Team size needed', 'small', 'large', 'small'],
     ['Can split later', '++', 'n/a', '-'],
-  ], choice: 'Modular monolith', why: 'All the safety and speed of one codebase and one database, but with module boundaries and events, so April features plug in without rewrites. Microservices solve problems of big teams we don\'t have.' },
+  ], choice: 'Modular monolith', why: 'All the safety and speed of one codebase and one database, but with module boundaries and events, so Phase 2 features plug in without rewrites. Microservices solve problems of big teams we don\'t have.' },
   { n: 2, title: 'Language', options: ['TypeScript (all)', 'Python (Django)', 'PHP (Laravel)', 'Java/Kotlin (Spring)'], winner: 0, rows: [
     ['One language FE + BE', '+++', '-', '-', '-'],
     ['Share rules with browser', '+++', '--', '--', '--'],
@@ -29,7 +29,7 @@ export const decisions: Decision[] = [
     ['Reuse prototype', '+++', '++', '--', '--'],
     ['Ecosystem / hiring', '+++', '+++', '++', '+'],
     ['Offline PWA (guest)', '+++', '+', '++', '++'],
-  ], choice: 'React + Vite single-page apps (Guest App as PWA)', why: 'All three apps are behind a login or a private link, so server rendering for SEO brings no value but adds a server to run. Static files on a CDN are fastest and cheapest. The public websites per house already exist separately.' },
+  ], choice: 'React + Vite single-page apps (Guest App as PWA)', why: 'All three apps are behind a login or a private link, so server rendering for SEO brings no value but adds a server to run. Static files on a CDN are fastest and cheapest. The two house websites are simple static landing pages with the Lodgify booking widget, on the same CDN.' },
   { n: 4, title: 'One website with roles vs three apps', options: ['One app, 3 roles', 'Three apps, shared code'], winner: 1, rows: [
     ['Guest app size / speed', '- (carries admin)', '+++ (only guest code)'],
     ['Security surface', '- (role bug = admin screens)', '+++ (admin code not shipped to guests)'],
@@ -139,10 +139,10 @@ export const decisions: Decision[] = [
     ['Cost', 'none', 'none', 'per task'],
   ], choice: 'Ports + adapters with inbox/outbox' },
   { n: 20, title: 'Money records', options: ['Double-entry append-only ledger', 'Amount columns on bookings', 'Only in Bexio later'], winner: 0, rows: [
-    ['Nothing ever lost', '+++', '-', '-- (until April)'],
+    ['Nothing ever lost', '+++', '-', '-- (until Phase 2)'],
     ['Audit / corrections', '+++ (reversals)', '- (overwrites)', '++'],
     ['Owner balance in Phase 1', '+++', '+', '--'],
-    ['April reports without migration', '+++', '-', '-'],
+    ['Phase 2 reports without migration', '+++', '-', '-'],
   ], choice: 'Double-entry append-only ledger from Phase 1' },
   { n: 21, title: 'Fonts', options: ['Plus Jakarta Sans + Inter', 'Inter only', 'Roboto', 'System fonts'], winner: 0, rows: [
     ['Premium, distinct', '+++', '++', '- (generic)', '-'],

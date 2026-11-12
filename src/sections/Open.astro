@@ -8,7 +8,10 @@ const decided: [string, string, string][] = [
   ['Rounding', 'to 5 Rappen at charge level, as a setting', '#logic'],
   ['Co-owned units', 'costs split by share, last Rappen by largest remainder', '#money'],
   ['High-season weeks', 'max 3 weeks, counted per high-season period', '#logic'],
-  ['Owner check-in', 'in the Owner Portal from Phase 1a', '#scope'],
+  ['Owner check-in', 'in the Owner Portal, Phase 1b (with the guest check-in)', '#scope'],
+  ['Online check-in', 'opens 7 days before arrival; the guest card is issued at check-in; first stays 1 May, so open by 24 Apr', '#timeline'],
+  ['VAT', 'rates from settings, per guest where needed, valid from a date; never fixed in code', '#money'],
+  ['House websites', 'one landing page per house with its own Lodgify booking widget; houses separate, also in accounting', '#integrations'],
   ['"Friends pay" in Phase 1a', 'charged to the owner account until in-app payment (Phase 1b)', '#scope'],
   ['Settings date', 'fees and cancellation by booking date; high season and tourist tax by stay date', '#logic'],
   ['Owner / friends cancellation', '< 90 days before arrival: CHF 50; paid costs go back to the payer minus CHF 50', '#logic'],
@@ -18,7 +21,10 @@ const decided: [string, string, string][] = [
   ['Domains', 'admin. / owner. / guest. / api.picobello.ch', '#infrastructure'],
   ['Weather and AI', 'MeteoSwiss open data; Anthropic Claude (Haiku)', '#regional'],
   ['Insights export', 'monthly CSV per tourism office', '#regional'],
-  ['MCP and "Ask me" chat', 'after go-live, for staff first', '#regional'],
+  ['Chat', 'AI answers in the Guest App, handover to a person; Phase 1b, target April', '#regional'],
+  ['MCP and voice', 'after go-live, read-only staff tools first', '#regional'],
+  ['Repairs', 'tradespeople, caretaker, reporting broken things: Phase 2, after April', '#scope'],
+  ['Winter service', 'not needed: no snow / ice forecast, no automatic winter service orders', '#scope'],
   ['Outside security review', 'not in Phase 1; possible with the Phase 2 budget', '#selfcheck'],
 ];
 

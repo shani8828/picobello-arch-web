@@ -16,7 +16,7 @@ const adrs: { n: string; t: string; d: string; alt?: string; c: string; ref?: nu
   { n: '006', t: 'Drizzle ORM', d: 'Drizzle with SQL migrations.', alt: 'Prisma, Kysely, raw SQL', c: 'Typed queries close to SQL, reviewable migrations.', ref: [12] },
   { n: '007', t: 'pg-boss + outbox', d: 'Job queue in the same database; pg-boss jobs written in the same transaction are the outbox (no separate outbox table).', alt: 'Pub/Sub or Cloud Tasks, Redis/BullMQ', c: 'Data change and job saved atomically; no extra infrastructure. Revisit above ~100 jobs/s.', ref: [13] },
   { n: '008', t: 'Ports & adapters', d: 'Interface + real + fake implementation per outside system.', c: 'Build before keys arrive; tests without vendors; a vendor swap touches one adapter.', ref: [19] },
-  { n: '009', t: 'Double-entry ledger from Phase 1', d: 'Record all money events from the first live booking.', c: 'April features only read data; corrections via reversals; full audit.', ref: [20] },
+  { n: '009', t: 'Double-entry ledger from Phase 1', d: 'Record all money events from the first live booking.', c: 'Phase 2 features only read data; corrections via reversals; full audit.', ref: [20] },
   { n: '010', t: 'Settings as scoped, dated data', d: 'settings_sets with scope (global / house / unit) and valid_from.', c: 'Per house / unit prices later = new rows, no code change.' },
   { n: '011', t: 'Platform owns listing content', d: 'All listing fields in our DB; per field × channel sync rule and state.', c: '"What\'s missing" view; fields move from manual to automatic by config.' },
   { n: '012', t: 'Three frontends, one UI library', d: 'Separate Guest App (PWA), Owner Portal, Back Office.', c: 'Small fast guest app, isolated deploys; shared components.', ref: [4] },
@@ -28,7 +28,7 @@ const adrs: { n: string; t: string; d: string; alt?: string; c: string; ref?: nu
   { n: '019', t: 'Module actions', d: 'Every action = name, input (Zod), permission, run(ctx, input); ctx carries the transaction and enqueue; a rule rejection is a 422 with reasons.', c: 'The tool registry exists from the first module; validation and permission never live only in HTTP.' },
   { n: '020', t: 'Async conventions', d: 'Retry curve 30 s → 6 h, a dead-letter queue per queue, completed jobs kept 14 days and failed 30; Idempotency-Key per caller + method + path for 24 h; rate-limit counters in Postgres, Cloud Armor in production.', c: 'Every integration handler builds on the same rules.' },
   { n: '021', t: 'Local first, one first-deploy wave', d: 'Build and demo on localhost until staging exists; staging on the target host in one dedicated wave (23-27 Nov).', c: 'The database host is decided on evidence (~20 Nov); first-deploy problems are found in one place before December.' },
-  { n: '016', t: 'One set of actions (MCP-ready)', d: 'Every action a named service function with a Zod schema in a tool registry; REST for apps and MCP for agents are two doors on it. Agents act as the person; writes need human confirmation.', alt: 'separate AI backend with own DB access, no agent layer now', c: 'Almost no extra Phase 1 cost; MCP, chat and voice plug in later without new business rules.', ref: [24] },
+  { n: '016', t: 'One set of actions (MCP-ready)', d: 'Every action a named service function with a Zod schema in a tool registry; REST for apps and MCP for agents are two doors on it. Agents act as the person; writes need human confirmation.', alt: 'separate AI backend with own DB access, no agent layer now', c: 'Almost no extra Phase 1 cost; the guest chat (Phase 1b), MCP and voice plug in without new business rules.', ref: [24] },
 ];
 
 const sockets: { s: string; plug: string; plugSub: string }[] = [
@@ -42,7 +42,7 @@ const sockets: { s: string; plug: string; plugSub: string }[] = [
 
 const plugs: [string, string][] = [
   ['Cleaning (PicobelloAI)', 'new module "operations" listens to StayCreated/Changed/Cancelled; new adapter'],
-  ['Repairs + approvals', 'operations module: tickets, quotes, approvals; competence sum from settings; DocuSign adapter'],
+  ['Repairs + approvals', 'operations module: reports of broken things, tradespeople, caretaker, quotes, approvals; competence sum from settings; DocuSign adapter'],
   ['WhatsApp', 'second channel in messaging (same templates, same send interface)'],
   ['Half-year statements', 'statements module reads the ledger'],
   ['Bank / Bexio / VAT', 'accounting module reads the ledger, adds bank and Bexio adapters'],
@@ -54,7 +54,7 @@ const plugs: [string, string][] = [
   ['STWEG module', 'new module + accounts in money circle stweg'],
   ['Partner offers', 'new module + Guest App screen; also feeds the "booking extras" signal'],
   ['MCP connection', 'MCP server on /mcp generated from the tool registry'],
-  ['AI chat ("Ask me")', 'agent with read-only tools in the Guest App'],
+  ['AI chat ("Ask me")', 'Phase 1b, target April: agent with read-only tools in the Guest App, handover to staff in the Back Office'],
   ['Voice requests', 'speech-to-text → agent → existing tools (quote_extension …) → person confirms'],
   ['Saanenland content', 'new region row in the regional module; no code change'],
 ];
@@ -78,17 +78,17 @@ const quality: [string, string, string][] = [
 const milestones: [string, string, string][] = [
   ['M1', '15 Nov', 'on localhost: login with 2FA works, both houses and 22 units visible'],
   ['M2', '29 Nov', 'real Lodgify bookings appear; owner can reserve; staging online'],
-  ['M3', '13 Dec', 'every booking and owner charge in the ledger; Feratel test registration (or the agreed fallback)'],
+  ['M3', '13 Dec', 'every booking and owner charge in the ledger, VAT rates from settings; both house websites on staging'],
   ['M4', '20 Dec', 'Apartments tab, Archipex trial import, production ready'],
   ['M5', '5 Jan', 'dress rehearsal (bookings) passed, security self-check signed off'],
   ['M6', '10 Jan', 'Phase 1a live: bookings'],
-  ['M7', '15 Apr', 'Phase 1b ready: guest journey incl. badges'],
+  ['M7', '24 Apr', 'Phase 1b ready: check-in and guest cards open for the first stays on 1 May'],
 ];
 
 const risks: [string, string, boolean?][] = [
   ['Lodgify API can\'t write some content fields or extensions in the needed way', 'Platform is source of truth; field marked manual; stay segments support linked bookings'],
   ['API keys / test accounts arrive late', 'Fake adapters from day one; request test keys by 1 Dec'],
-  ['Feratel interface details unknown (no public docs)', 'Ask LST early for docs + test access; manual fallback in Deskline'],
+  ['Feratel interface details unknown (no public docs)', 'Built in February, tested from March; ask LST early for docs + test access; manual fallback in Deskline'],
   ['Extension paid outside Airbnb/Booking (platform payment rules)', 'Picobello\'s decision; extra nights kept as a separate segment'],
   ['Two guests buy the same night', 'Night holds + live re-check'],
   ['Money data lost or inconsistent', 'Ledger, raw events, nightly reconciliation, backups'],
@@ -101,7 +101,7 @@ const risks: [string, string, boolean?][] = [
   ['An agent does something unwanted', 'Same permissions as the person, quote → confirm, audit log, rate limits'],
 ];
 ---
-<Takeaway>Later features plug into Phase 1 without a rewrite: April modules listen to existing events, read the existing ledger and add adapters, so Phase 1 tables and code stay as they are.</Takeaway>
+<Takeaway>Later features plug into Phase 1 without a rewrite: Phase 2 modules listen to existing events, read the existing ledger and add adapters, so Phase 1 tables and code stay as they are.</Takeaway>
 
 <div class="block">
   <h3 class="block-title">Architecture decision records</h3>
@@ -122,7 +122,7 @@ const risks: [string, string, boolean?][] = [
 
 <div class="block">
   <h3 class="block-title">Extensibility · Phase 1 core with sockets</h3>
-  <Figure label="Phase 1 core drawn as a bar with six sockets; April modules and later features plug into them" minWidth={940}>
+  <Figure label="Phase 1 core drawn as a bar with six sockets; Phase 2 modules and later features plug into them" minWidth={940}>
     <svg viewBox="0 0 1200 380" xmlns="http://www.w3.org/2000/svg">
       {sockets.map((s, i) => {
         const cx = 130 + i * 188;
@@ -139,8 +139,8 @@ const risks: [string, string, boolean?][] = [
         );
       })}
       <rect x="30" y="222" width="1140" height="44" rx="12" class="core" />
-      <text x="40" y="330" class="svg-note">Phase 1 core: modules, events, ledger, settings, adapters, OpenAPI. Bookings by 10 Jan, guests by 15 Apr.</text>
-      <text x="40" y="354" class="svg-note">Plugs above: April and later. No Phase 1 rewrite.</text>
+      <text x="40" y="330" class="svg-note">Phase 1 core: modules, events, ledger, settings, adapters, OpenAPI. Bookings by 10 Jan, guests by 24 Apr.</text>
+      <text x="40" y="354" class="svg-note">Plugs above: Phase 2 and later. No Phase 1 rewrite.</text>
       {sockets.map((s, i) => { const cx = 130 + i * 188; return <rect x={cx - 24} y="222" width="48" height="18" rx="4" class="socket" />; })}
       {sockets.map((s, i) => { const cx = 130 + i * 188; return <Fragment><circle cx={cx - 12} cy="231" r="3" class="hole" /><circle cx={cx + 12} cy="231" r="3" class="hole" /></Fragment>; })}
     </svg>
@@ -162,7 +162,7 @@ const risks: [string, string, boolean?][] = [
 
 <div class="block">
   <h3 class="block-title">Build plan · waves after the 5 Nov review</h3>
-  <Figure label="Gantt chart from 5 Nov 2026 to the bookings go-live on 10 Jan 2027 with milestones M0 to M6, then Phase 1b to 15 Apr" minWidth={960}>
+  <Figure label="Gantt chart from 5 Nov 2026 to the bookings go-live on 10 Jan 2027 with milestones M0 to M6, then Phase 1b to 24 Apr" minWidth={960}>
     <Gantt label="Build plan" />
   </Figure>
   <ol class="ms-strip">

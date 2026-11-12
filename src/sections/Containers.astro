@@ -207,7 +207,7 @@ const events: [string, string, string][] = [
       <!-- Phase 2 lane -->
       <path d={`M${mx(4) + MW} ${BUS_Y + 22} H1002 V376 H${mx(0) + 86}`} class="stub" />
       {rowC.map((m, i) => <path d={`M${mx(i) + 86} 376 V${C_Y}`} class="stub" />)}
-      <text x="996" y="368" class="ar-label" text-anchor="end">April: new listeners, no change to Phase 1 code</text>
+      <text x="996" y="368" class="ar-label" text-anchor="end">Phase 2: new listeners, no change to Phase 1 code</text>
       {rowC.map((m, i) => <Box x={mx(i)} y={C_Y} w={MW} h={64} title={m.n} sub={m.s} variant="phase2" />)}
 
       <!-- Regional content + AI (section 16) -->
@@ -243,7 +243,7 @@ const events: [string, string, string][] = [
 
 <div class="block">
   <details class="disclose">
-    <summary>Events and who listens<span class="count">Phase 1 + listeners added in April</span><Icon name="chevron-right" size={18} class="chev" /></summary>
+    <summary>Events and who listens<span class="count">Phase 1 + listeners added in Phase 2</span><Icon name="chevron-right" size={18} class="chev" /></summary>
     <div class="disclose-body">
       <div class="table-wrap">
         <table class="data">

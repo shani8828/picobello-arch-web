@@ -49,19 +49,25 @@ const alerts: [string, string][] = [
 ];
 
 const checklist = [
-  'Production keys from Picobello: Lodgify, Feratel, Postmark',
+  'Production keys from Picobello: Lodgify, Postmark',
   'Units mapped to Lodgify properties',
+  'Both house websites live on their domains; one real booking per house through its Lodgify widget',
+  'VAT settings reviewed by Picobello (defaults and guests with their own rate)',
   'Settings (fees, rules) reviewed by Picobello',
   'Archipex final import applied (cutoff 31.12.2026)',
+  'Production on real data only: no demo seed, all dev and test logins and test mailboxes removed',
   'Webhook registered in Lodgify (production URL)',
-  'Dress rehearsal on production: real booking → stay → Feratel → ledger; owner reservation → block; channel cancellation frees the nights',
+  'Dress rehearsal on production: real booking → stay → ledger; owner reservation → block; channel cancellation frees the nights',
   'Backups verified, alerts tested',
   'Staff trained on Back Office; owner portal invitation emails ready',
   'Security self-check: every item due by M5 ticked',
   'Rollback plan agreed',
 ];
 const checklist1b = [
+  'Feratel production access; stays booked since January registered',
   'Stripe keys and webhook (production); SALTO / Immer AG access',
+  'Check-in opens 7 days before arrival and the guest card comes at check-in (first arrivals 1 May → open on 24 Apr)',
+  'Chat: AI answers and the handover reaches the Back Office (if built by then)',
   'Units mapped to SALTO doors; dispenser process agreed',
   'Full guest journey on the existing holiday apartments with real bookings: invite → check-in → payment (real CHF, refund) → guest card → badge → extension → ledger',
   'Security self-check: Phase 1b items ticked',
@@ -174,7 +180,7 @@ const costs: [string, string][] = [
     <div>
       <h3 class="block-title">Go-live checklist · Phase 1a, ~10 Jan 2027</h3>
       <ul class="checklist">{checklist.map((c) => <li><span class="box" aria-hidden="true"></span>{c}</li>)}</ul>
-      <h3 class="block-title after-1b">Phase 1b · by 15 Apr 2027</h3>
+      <h3 class="block-title after-1b">Phase 1b · by 24 Apr 2027</h3>
       <ul class="checklist">{checklist1b.map((c) => <li><span class="box" aria-hidden="true"></span>{c}</li>)}</ul>
     </div>
     <div>

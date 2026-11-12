@@ -26,7 +26,7 @@ export const plan: [string, string, string][] = [
   ],
   [
     "M7",
-    "11 Jan-15 Apr",
+    "11 Jan-24 Apr",
     "Phase 1b items (guest links, payments, badges, AI feed) ticked while the guest journey is built, then ZAP again; sign-off before the first guests."
   ],
   [

@@ -10,7 +10,7 @@ const principles: [string, string, string][] = [
   ['P3', 'Integer Rappen', 'CHF in Rappen. No floats anywhere.'],
   ['P4', 'Three money circles', 'owner_rental, stweg, picobello strictly separate. Transfers are explicit transactions.'],
   ['P5', 'Source + reference', 'Every transaction links its source (Stripe id, Lodgify id, staff user) and the stored raw event.'],
-  ['P6', 'VAT per entry', '3.8 % accommodation, 8.1 % other services, so VAT reporting needs no guessing.'],
+  ['P6', 'VAT per entry', 'The rate used is stored on every entry. Rates come from settings, never from code: defaults 3.8 % accommodation, 8.1 % other services; a guest can have their own rate; changes apply from a date.'],
   ['P7', 'Database protection', 'App user may only INSERT and SELECT; triggers reject UPDATE/DELETE and unbalanced transactions.'],
 ];
 
@@ -55,7 +55,7 @@ const readers: [string, string, string][] = [
   ['Tourist-tax report', 'tourist_tax_payable per period vs Feratel', 'receipt'],
 ];
 ---
-<Takeaway>The financial features come in April, but the data must be complete from the first live booking: you can build reports later, you can't rebuild a payment record that was never stored.</Takeaway>
+<Takeaway>The financial features come in Phase 2, but the data must be complete from the first live booking: you can build reports later, you can't rebuild a payment record that was never stored.</Takeaway>
 
 <div class="block">
   <h3 class="block-title">Three money circles</h3>
@@ -85,7 +85,7 @@ const readers: [string, string, string][] = [
         <circle cx="980" cy="220" r="140" />
         <text x="980" y="150" text-anchor="middle" class="pot-name">picobello</text>
         <text x="980" y="174" text-anchor="middle" class="pot-sub">Picobello's own money</text>
-        <text x="980" y="236" text-anchor="middle" class="pot-p3 dark">April</text>
+        <text x="980" y="236" text-anchor="middle" class="pot-p3 dark">Phase 2</text>
         <text x="980" y="258" text-anchor="middle" class="pot-sub">commission, base fee</text>
       </g>
       <text x="600" y="376" text-anchor="middle" class="svg-note">No transaction mixes circles (P4).</text>
@@ -124,7 +124,7 @@ const readers: [string, string, string][] = [
 </div>
 
 <div class="block">
-  <h3 class="block-title">Phase 1 records, April reads</h3>
+  <h3 class="block-title">Phase 1 records, Phase 2 reads</h3>
   <div class="readers">
     <div class="rd-src">
       <span class="eyebrow">Phase 1 · from the first live booking</span>
@@ -138,7 +138,7 @@ const readers: [string, string, string][] = [
       ))}
     </ul>
   </div>
-  <p class="rd-note"><span class="eyebrow">April</span> Statements, Bexio, VAT and bank all read the same tables. No Phase 1 table changes needed.</p>
+  <p class="rd-note"><span class="eyebrow">Phase 2</span> Statements, Bexio, VAT and bank all read the same tables. No Phase 1 table changes needed.</p>
 </div>
 
 <div class="block">

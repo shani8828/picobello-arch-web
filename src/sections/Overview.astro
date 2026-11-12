@@ -6,21 +6,23 @@ import Icon from '../components/Icon.astro';
 import { stack } from '../data/stack';
 
 const delivers = [
-  { who: 'Guests', what: 'check in online, pay, get one guest card per person and badge access; ready by 15 Apr, before the first arrivals (~May).' },
-  { who: 'Owners', what: 'reserve for themselves and for friends, with the contract rules checked instantly.' },
+  { who: 'Guests', what: 'check in online (opens 7 days before arrival), get one guest card per person at check-in, pay, get badge access and chat with AI or a person; ready by 24 Apr, for the first stays from 1 May.' },
+  { who: 'Owners', what: 'book for themselves and for friends (friends link) from 10 Jan, and change or cancel what they booked, with the contract rules checked instantly.' },
+  { who: 'Websites', what: 'one landing page per house with its own Lodgify booking widget; the two houses stay separate, also in accounting.' },
   { who: 'Staff', what: 'manage stays and apartments, including listing content for every channel.' },
-  { who: 'Money', what: 'every franc is recorded in the ledger from the first live booking.' },
+  { who: 'Money', what: 'every franc is recorded in the ledger from the first live booking; VAT rates come from settings and can differ per guest.' },
   { who: 'Region', what: 'the dataCycle "Today" feed ships switched off and is switched on after the test phase at the Lenk.' },
 ];
 
 const decide = [
   'Database on Supabase (Zurich); backend on Google Cloud Run; files on Cloud Storage',
-  'Owner check-in in the Owner Portal from January; friends\' costs on the owner account until in-app payment',
+  'Owner check-in in the Owner Portal with the guest check-in (Phase 1b); friends\' costs on the owner account until in-app payment',
+  'VAT never fixed in code: rates from settings, per guest where needed; repairs after April; no winter service',
   'Cancellation < 90 days: CHF 50, paid costs back to the payer minus CHF 50; early departure: no refund',
   'ID numbers kept 2 years from arrival; night help through the emergency key box',
 ];
 ---
-<Takeaway>Phase 1 records every franc from the first live booking. The April features (statements, Bexio, VAT, bank) only read that data, so no Phase 1 table has to change.</Takeaway>
+<Takeaway>Phase 1 records every franc from the first live booking. The Phase 2 features (statements, Bexio, VAT report, bank) only read that data, so no Phase 1 table has to change.</Takeaway>
 
 <div class="block">
   <div class="stat-row">
@@ -28,8 +30,8 @@ const decide = [
     <div class="stat"><div class="v">2</div><div class="l">houses: Alpsunne A&amp;B, Chalet Spitzacker</div></div>
     <div class="stat"><div class="v">3</div><div class="l">apps on one backend and one database</div></div>
     <div class="stat"><div class="v">10 Jan<small>2027</small></div><div class="l">Phase 1a: bookings live</div></div>
-    <div class="stat"><div class="v">15 Apr<small>2027</small></div><div class="l">Phase 1b: ready for the first guests (~May)</div></div>
-    <div class="stat"><div class="v">April<small>2027</small></div><div class="l">Phase 2: messaging, cleaning, statements, accounting</div></div>
+    <div class="stat"><div class="v">24 Apr<small>2027</small></div><div class="l">Phase 1b: check-in opens for the first stays (1 May)</div></div>
+    <div class="stat"><div class="v">May<small>2027</small></div><div class="l">Phase 2: repairs, messaging, cleaning, statements, accounting</div></div>
   </div>
 </div>
 
