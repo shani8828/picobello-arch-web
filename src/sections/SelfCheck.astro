@@ -64,11 +64,12 @@ const tools = [
           {g.items.map((it) => (
             <li>
               <label>
-                <input type="checkbox" data-sc-id={it.id} />
+                <input type="checkbox" data-sc-id={it.id} data-sc-verified={it.done ? '' : undefined} checked={!!it.done} disabled={!!it.done} />
                 <span class="box" aria-hidden="true"><Icon name="check" size={14} /></span>
                 <span class="c-body">
                   <span class="c-top"><span class="c-id mono">{it.id}</span><span class="c-text">{it.check}</span></span>
                   <span class="c-how">{it.how}</span>
+                  {it.done && <span class="c-done"><b>Verified in the build:</b> {it.done}</span>}
                 </span>
                 <span class="c-by">{it.by}</span>
               </label>
@@ -93,7 +94,8 @@ const tools = [
       if (out) out.textContent = String(done.length);
       try { localStorage.setItem(KEY, JSON.stringify(done)); } catch {}
     };
-    boxes.forEach((b) => { b.checked = saved.includes(b.dataset.scId!); b.addEventListener('change', update); });
+    // verified in the build: always ticked; the others are ticked per browser
+    boxes.forEach((b) => { b.checked = b.hasAttribute('data-sc-verified') || saved.includes(b.dataset.scId!); b.addEventListener('change', update); });
     update();
   }
 </script>
@@ -142,5 +144,8 @@ const tools = [
   .c-text { font-size: 15px; font-weight: 500; line-height: 1.4; }
   input:checked ~ .c-body .c-text { color: var(--ink-muted); text-decoration: line-through; text-decoration-color: var(--line-strong); }
   .c-how { font-size: 13.5px; color: var(--ink-muted); line-height: 1.45; }
+  .c-done { font-size: 13.5px; line-height: 1.45; color: var(--ink); }
+  .c-done b { font-weight: 600; color: var(--success-vivid); }
+  .sc-group label:has(input:disabled) { cursor: default; }
   .c-by { font-size: 12.5px; font-weight: 600; color: var(--primary-800); background: var(--primary-50); border-radius: 5px; padding: 2px 7px; white-space: nowrap; margin-top: 1px; }
 </style>

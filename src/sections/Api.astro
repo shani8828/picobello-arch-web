@@ -23,11 +23,11 @@ const pipeline = [
 type Ep = [string, string, string];
 const groups: { key: string; name: string; auth: string; eps: Ep[] }[] = [
   { key: 'auth', name: 'Auth', auth: 'owners and staff', eps: [
-    ['POST', '/auth/magic-link', 'request owner/staff login link'],
+    ['POST', '/auth/sign-in/magic-link', 'request owner login link'],
     ['GET', '/auth/magic-link/verify', 'log in from email link'],
-    ['POST', '/auth/passkey/*', 'passkey register/login'],
-    ['POST', '/auth/2fa/*', 'staff 2FA'],
-    ['POST', '/auth/logout', ''],
+    ['POST', '/auth/sign-in/email', 'staff login (password)'],
+    ['POST', '/auth/two-factor/*', 'staff 2FA (setup, code, backup); passkeys optional later'],
+    ['POST', '/auth/sign-out', ''],
     ['GET', '/me', 'current user, roles, scope'],
   ] },
   { key: 'guest', name: 'Guest App', auth: 'stay token', eps: [

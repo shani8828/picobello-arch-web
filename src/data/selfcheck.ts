@@ -1,6 +1,6 @@
 // Security self-check. Generated from the same list as
 // arch/17-security-self-check.txt; edit both together.
-export interface Check { id: string; check: string; how: string; by: string }
+export interface Check { id: string; check: string; how: string; by: string; done?: string }
 export interface CheckGroup { id: string; name: string; items: Check[] }
 
 export const plan: [string, string, string][] = [
@@ -147,13 +147,15 @@ export const groups: CheckGroup[] = [
         "id": "C2",
         "check": "Permissions are checked in the API, not only hidden in the UI",
         "how": "Call Back Office endpoints directly with an owner session: 403",
-        "by": "M2"
+        "by": "M2",
+        "done": "the permission-matrix test calls every API route as every role (an owner session on a Back Office route gets 403); a route behind a feature flag still answers 403 first"
       },
       {
         "id": "C3",
         "check": "Owners see only their own units; guest stays only as \"occupied\"",
         "how": "Owner A asks for owner B's calendar: 403; no guest names in owner responses",
-        "by": "M2"
+        "by": "M2",
+        "done": "another owner gets 404 for a unit's quota, calendar and reservations (not visible = not found, so ids cannot be probed); the owner calendar shows guest stays only as \"occupied\", without names"
       },
       {
         "id": "C4",
@@ -285,7 +287,8 @@ export const groups: CheckGroup[] = [
         "id": "E7",
         "check": "Failed vendor calls are retried and never lost silently",
         "how": "Make the fake adapter fail: retries, then visible on the Integrations page",
-        "by": "M2"
+        "by": "M2",
+        "done": "lodgify.push retries over the 6-hour curve, then the stay shows the block as failed and the error is on the Integrations page; the last failure goes to the dead-letter queue and logs job_failed_final; a failed regional.sync is recorded and the last good data stays"
       }
     ]
   },
