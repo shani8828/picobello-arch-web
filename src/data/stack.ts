@@ -32,6 +32,6 @@ export const stack: StackGroup[] = [
     { layer: 'Backend cloud', choice: 'Google Cloud Zurich', d: 9 },
     { layer: 'Postgres host', choice: 'Supabase Zurich', d: 8 },
     { layer: 'Files', choice: 'Cloud Storage Zurich', d: 11 },
-    { layer: 'Frontends', choice: 'Cloudflare Pages', d: 10 },
+    { layer: 'Frontends', choice: 'Firebase Hosting', d: 10 },
   ] },
 ];

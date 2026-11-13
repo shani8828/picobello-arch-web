@@ -8,9 +8,9 @@ import Arrow from '../components/diagram/Arrow.astro';
 import Icon from '../components/Icon.astro';
 
 const containers: [string, string, string, string][] = [
-  ['1', 'Back Office', 'React SPA (static files)', 'Cloudflare Pages'],
-  ['2', 'Owner Portal', 'React SPA (static files)', 'Cloudflare Pages'],
-  ['3', 'Guest App', 'React PWA (static files)', 'Cloudflare Pages'],
+  ['1', 'Back Office', 'React SPA (static files)', 'Firebase Hosting'],
+  ['2', 'Owner Portal', 'React SPA (static files)', 'Firebase Hosting'],
+  ['3', 'Guest App', 'React PWA (static files)', 'Firebase Hosting'],
   ['4', 'API', 'Node.js 22 + Hono', 'Google Cloud Run (Zurich)'],
   ['5', 'Worker', 'Node.js 22 (same code)', 'Google Cloud Run (Zurich)'],
   ['6', 'Database', 'PostgreSQL 16', 'Supabase (Zurich), plain Postgres only'],
@@ -91,11 +91,11 @@ const events: [string, string, string][] = [
 
 <div class="block">
   <h3 class="block-title">Containers · C4 level 2</h3>
-  <Figure label="Container diagram: three static frontends on Cloudflare Pages, API and worker on Google Cloud Run in Zurich, PostgreSQL with the job queue, file storage, scheduler and secrets" minWidth={900}>
+  <Figure label="Container diagram: three static frontends on Firebase Hosting, API and worker on Google Cloud Run in Zurich, PostgreSQL with the job queue, file storage, scheduler and secrets" minWidth={900}>
     <svg viewBox="0 0 1200 720" xmlns="http://www.w3.org/2000/svg">
-      <!-- Cloudflare -->
+      <!-- Firebase Hosting -->
       <rect x="250" y="16" width="700" height="132" rx="14" class="grp-plain" />
-      <text x="270" y="44" class="grp-label muted">Cloudflare Pages</text>
+      <text x="270" y="44" class="grp-label muted">Firebase Hosting</text>
       <Box x={270} y={62} w={208} h={66} title="Back Office" sub="React SPA" icon="monitor" variant="app" />
       <Box x={496} y={62} w={208} h={66} title="Owner Portal" sub="React SPA" icon="laptop" variant="app" />
       <Box x={722} y={62} w={208} h={66} title="Guest App" sub="React PWA" icon="smartphone" variant="app" />
@@ -288,7 +288,7 @@ const events: [string, string, string][] = [
     ui/              <span class="c">shared components (design system)</span>
     i18n/            <span class="c">DE / FR / EN</span>
     config/          <span class="c">tsconfig, eslint, prettier</span>
-  infra/terraform/   <span class="c">GCP + Cloudflare as code</span>
+  infra/terraform/   <span class="c">Google Cloud as code</span>
   docs/adr/          <span class="c">decision records</span>
   .github/workflows/ <span class="c">CI/CD</span></pre>
       <p class="tooling">pnpm workspaces + Turborepo, TypeScript strict mode everywhere.</p>

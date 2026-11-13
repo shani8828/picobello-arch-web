@@ -43,7 +43,7 @@ export const decisions: Decision[] = [
     ['Simplicity / learning', '+++', '- (heavy DI, decorators)', '+++', '++'],
     ['Runs on Node + edge (no lock-in)', '+++', '-', '-', '-'],
     ['Maturity', '++', '+++', '+++', '+++'],
-  ], choice: 'Hono on Node.js 22', why: 'Small, fast, typed end to end, OpenAPI generated from the same Zod schemas the frontend uses; also runs on Cloudflare Workers or Bun if we ever move.' },
+  ], choice: 'Hono on Node.js 22', why: 'Small, fast, typed end to end, OpenAPI generated from the same Zod schemas the frontend uses; also runs on Bun or Deno if we ever move.' },
   { n: 6, title: 'API style', options: ['REST + OpenAPI', 'GraphQL', 'tRPC'], winner: 0, rows: [
     ['Typed client for our apps', '+++ (generated)', '+++', '+++'],
     ['Usable by outside callers (webhooks, PicobelloAI, website, partners)', '+++', '++', '-- (TS only)'],
@@ -75,13 +75,13 @@ export const decisions: Decision[] = [
     ['Pay per use', '+++', '++', '++', '+', '+++'],
     ['Portability', '+++ (Docker)', '++', '++', '++', '-'],
   ], choice: 'Google Cloud, region europe-west6 (Zurich)' },
-  { n: 10, title: 'Frontend hosting', options: ['Cloudflare Pages', 'Vercel', 'Netlify', 'GCS + CDN'], winner: 0, rows: [
-    ['Global speed', '+++', '+++', '++', '++'],
-    ['Cost', '+++ (free tier)', '+ (per seat)', '++', '++'],
-    ['Already used at Bernis', '+++', '-', '-', '-'],
-    ['Preview per PR', '+++', '+++', '+++', '-'],
+  { n: 10, title: 'Frontend hosting', options: ['Firebase Hosting', 'Cloudflare Pages', 'Vercel', 'GCS + CDN'], winner: 0, rows: [
+    ['Global speed', '+++', '+++', '+++', '++'],
+    ['Cost', '+++ (free tier)', '+++ (free tier)', '+ (per seat)', '++'],
+    ['Same provider as the backend (IAM, WIF)', '+++', '-', '-', '+++'],
+    ['Preview per PR', '+++ (channels)', '+++', '+++', '-'],
     ['Personal data', 'none (static)', 'none', 'none', 'none'],
-  ], choice: 'Cloudflare Pages' },
+  ], choice: 'Firebase Hosting (Google Cloud): everything with one provider' },
   { n: 11, title: 'File storage', options: ['Google Cloud Storage Zurich', 'Cloudflare R2', 'Supabase Storage', 'AWS S3 Zurich'], winner: 0, rows: [
     ['Data in Switzerland', '+++', '+ (EU option)', '++ [Verify]', '+++'],
     ['Same cloud as API', '+++', '-', '-', '-'],

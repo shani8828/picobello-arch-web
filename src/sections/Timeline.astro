@@ -73,7 +73,7 @@ const weeks: { w: string; d: string; m?: string; groups: [string, string[]][] }[
     ['Lodgify write + regional', ['Own-use block in the test property within 5 minutes; failure → retry + alert', 'Regional feed on real dataCycle data (flag off)']],
   ] },
   { w: 'WD', d: '23-27 Nov · first deploy: staging (in parallel to W4)', groups: [
-    ['Before', ['Database host chosen (~20 Nov); Google Cloud staging project, Cloudflare token, GitHub environments, Sentry']],
+    ['Before', ['Database host chosen (~20 Nov); Google Cloud staging project (with Firebase Hosting), GitHub environments, Sentry']],
     ['Deploy', ['One Dockerfile, one image: api, worker, migrate job; Workload Identity Federation', 'Merge to main deploys to staging; every first-deploy problem fixed here']],
   ] },
   { w: 'W5', d: '30 Nov-11 Dec · ledger, VAT, messaging, websites', m: 'M3', groups: [

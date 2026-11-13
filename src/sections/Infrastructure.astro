@@ -9,7 +9,8 @@ import Box from '../components/diagram/Box.astro';
 import Arrow from '../components/diagram/Arrow.astro';
 
 const setup: [string, string, string][] = [
-  ['Back Office · Owner Portal · Guest App', 'Cloudflare Pages', 'admin. / owner. / guest.picobello.ch'],
+  ['Back Office · Owner Portal · Guest App', 'Firebase Hosting', 'admin. / owner. / guest.picobello.ch'],
+  ['House websites', 'Firebase Hosting (one site per house)', 'one domain per house'],
   ['API', 'Cloud Run "api"', 'min 1 instance (no cold start), max 10, 1 vCPU, 512 MB'],
   ['Worker', 'Cloud Run "worker"', 'min 1, max 3, always-on CPU'],
   ['Load balancer', 'Global external Application LB + serverless NEG', 'api.picobello.ch, managed TLS, Cloud Armor (WAF, rate limits)'],
@@ -22,19 +23,19 @@ const setup: [string, string, string][] = [
   ['Errors', 'Sentry (EU region)', ''],
   ['Uptime', 'Cloud Monitoring uptime checks', '/health every 1 min, alert email + SMS'],
   ['Email', 'Postmark', 'domain picobello.ch'],
-  ['DNS', 'Cloudflare', 'all records'],
+  ['DNS', 'Cloud DNS', 'all records'],
 ];
 
 const stages = [
-  { name: 'Pull request', sub: 'every PR', icon: 'git-pull-request', items: ['Install (pnpm, cached)', 'Lint + format check', 'Type check', 'Unit tests: rules, state machines', 'Integration tests: Testcontainers Postgres, permission matrix, recorded webhooks', 'Module boundary check', 'gitleaks + dependency audit', 'Build apps + Docker image', 'Cloudflare preview deploy'], gate: 'Merge only if all green + 1 review' },
-  { name: 'Staging', sub: 'on merge to main', icon: 'flask-conical', items: ['Build + push image (tag = git SHA)', 'DB migrations as a Cloud Run job', 'Deploy api + worker', 'Deploy frontends (staging branch)', 'E2E (Playwright): check-in, friends pay, extension, owner reservation, listing edit', 'Notify'], gate: 'Vendor test keys only' },
+  { name: 'Pull request', sub: 'every PR', icon: 'git-pull-request', items: ['Install (pnpm, cached)', 'Lint + format check', 'Type check', 'Unit tests: rules, state machines', 'Integration tests: Testcontainers Postgres, permission matrix, recorded webhooks', 'Module boundary check', 'gitleaks + dependency audit', 'Build apps + Docker image', 'Firebase Hosting preview channel'], gate: 'Merge only if all green + 1 review' },
+  { name: 'Staging', sub: 'on merge to main', icon: 'flask-conical', items: ['Build + push image (tag = git SHA)', 'DB migrations as a Cloud Run job', 'Deploy api + worker', 'Deploy frontends to Firebase Hosting (staging project)', 'E2E (Playwright): check-in, friends pay, extension, owner reservation, listing edit', 'Notify'], gate: 'Vendor test keys only' },
   { name: 'Release tag v*', sub: 'production', icon: 'shield-check', items: ['Manual approval in GitHub (environment protection)', 'Same image as tested on staging, no rebuild', 'DB migrations (prod)'], gate: 'Approval required' },
-  { name: 'Production', sub: 'canary', icon: 'rocket', items: ['10 % traffic → check errors for 5 min → 100 %', 'Automatic rollback if the error rate goes up', 'Deploy frontends (production branch)', 'Smoke test: /health, guest link test stay'], gate: 'GitHub → GCP via Workload Identity Federation' },
+  { name: 'Production', sub: 'canary', icon: 'rocket', items: ['10 % traffic → check errors for 5 min → 100 %', 'Automatic rollback if the error rate goes up', 'Deploy frontends to Firebase Hosting (production project)', 'Smoke test: /health, guest link test stay'], gate: 'GitHub → GCP via Workload Identity Federation' },
 ];
 
 const envs = [
-  { n: 'local', d: 'local first: Postgres 16 on the developer machine (Homebrew on Mac, Docker on Windows), fake adapters, webhooks through a cloudflared tunnel; pnpm dev with hot reload; seed = two houses, 22 units, demo owners; images only built in CI' },
-  { n: 'preview', d: 'each pull request: frontend preview URL on Cloudflare Pages (fake API mode)' },
+  { n: 'local', d: 'local first: Postgres 16 on the developer machine (Homebrew on Mac, Docker on Windows), fake adapters, webhooks through a cloudflared quick tunnel (local tool only, no account); pnpm dev with hot reload; seed = two houses, 22 units, demo owners; images only built in CI' },
+  { n: 'preview', d: 'each pull request: frontend preview URL on a Firebase Hosting preview channel (fake API mode)' },
   { n: 'staging', d: 'full copy of production on GCP, smaller, no HA; vendor test keys; auto-deploy on every merge to main' },
   { n: 'production', d: 'real keys, real data; deploy only by release tag + manual approval' },
 ];
@@ -79,7 +80,7 @@ const costs: [string, string][] = [
   ['Load balancer + Cloud Armor', '25–40'],
   ['Storage, logging, scheduler', '10–20'],
   ['Staging environment (small)', '40–60'],
-  ['Cloudflare Pages', '0–20'],
+  ['Firebase Hosting + Cloud DNS', '0–20'],
   ['Sentry team plan', '~25'],
   ['Postmark', '~15'],
 ];
@@ -88,9 +89,9 @@ const costs: [string, string][] = [
 
 <div class="block">
   <h3 class="block-title">Deployment</h3>
-  <Figure label="Deployment: users reach Cloudflare for app code and the Google Cloud load balancer for the API; inside Google Cloud Zurich, Cloud Run api and worker, storage, scheduler and secrets; the database on Supabase in Zurich" minWidth={960}>
+  <Figure label="Deployment: users reach Firebase Hosting for app code and the Google Cloud load balancer for the API; inside Google Cloud Zurich, Cloud Run api and worker, storage, scheduler and secrets; the database on Supabase in Zurich" minWidth={960}>
     <svg viewBox="0 0 1200 560" xmlns="http://www.w3.org/2000/svg">
-      <Box x={20} y={40} w={270} h={90} title="Cloudflare CDN + Pages" sub={['3 frontends, static', 'admin / owner / guest']} icon="cloud" variant="ext" />
+      <Box x={20} y={40} w={270} h={90} title="Firebase Hosting CDN" sub={['3 frontends, static', 'admin / owner / guest']} icon="cloud" variant="ext" />
       <Box x={20} y={240} w={170} h={90} title="Users" sub={['guests, owners,', 'staff']} icon="users" variant="ext" />
       <Arrow d="M95 240 V130" label="app code" lx={105} ly={190} anchor="start" />
 
@@ -144,7 +145,7 @@ const costs: [string, string][] = [
   <ol class="ladder">
     {envs.map((e, i) => <li style={`--step:${i}`}><b class="mono">{e.n}</b><span>{e.d}</span></li>)}
   </ol>
-  <p class="note">Separate GCP projects <code>picobello-staging</code> and <code>picobello-prod</code>: data, keys and permissions isolated. Terraform describes all GCP and Cloudflare resources; a new environment is one <code>terraform apply</code>.</p>
+  <p class="note">Separate GCP projects <code>picobello-staging</code> and <code>picobello-prod</code>: data, keys and permissions isolated. Terraform describes all Google Cloud resources, Firebase Hosting and Cloud DNS included; a new environment is one <code>terraform apply</code>.</p>
 </div>
 
 <div class="block">
@@ -209,7 +210,7 @@ const costs: [string, string][] = [
           <tbody>{setup.map(([a, b, c]) => <tr><td><strong>{a}</strong></td><td>{b}</td><td class="muted">{c}</td></tr>)}</tbody>
         </table>
       </div>
-      <p class="note">Domains: admin. / owner. / guest. / api.picobello.ch; staging on the run.app and pages.dev addresses until DNS is set. Alternatives considered: AWS Zurich, Azure Switzerland North, Infomaniak / Exoscale, Cloudflare-only (see <a href="#d9">Why this over that</a>).</p>
+      <p class="note">Domains: admin. / owner. / guest. / api.picobello.ch; staging on the run.app and web.app addresses until DNS is set. Alternatives considered: AWS Zurich, Azure Switzerland North, Infomaniak / Exoscale, Cloudflare-only (see <a href="#d9">Why this over that</a>).</p>
     </div>
   </details>
 </div>

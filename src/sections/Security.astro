@@ -115,7 +115,7 @@ const cellText = (p: P) => (p === 'Y' ? 'Yes' : p === 'R' ? 'Read' : p === '-' ?
       <Box x={44} y={212} w={612} h={70} title="API + worker · Cloud Run" sub="the only code that reads or writes personal data" icon="server" />
 
       <rect x="830" y="20" width="350" height="290" rx="16" class="grp-plain" />
-      <text x="854" y="52" class="grp-label muted">Global CDN · Cloudflare Pages</text>
+      <text x="854" y="52" class="grp-label muted">Global CDN · Firebase Hosting</text>
       <text x="854" y="78" class="svg-note">Static app code only, no personal data</text>
       <Box x={854} y={112} w={302} h={50} title="Guest App" icon="smartphone" variant="ext" />
       <Box x={854} y={172} w={302} h={50} title="Owner Portal" icon="laptop" variant="ext" />
@@ -128,7 +128,7 @@ const cellText = (p: P) => (p === 'Y' ? 'Yes' : p === 'R' ? 'Read' : p === '-' ?
   </Figure>
   <div class="processors">
     <span class="eyebrow">Processors with data processing agreements</span>
-    <div class="chips">{['Google Cloud', 'Cloudflare', 'Stripe', 'Postmark', 'Supabase (Zurich)', 'Sentry (EU region)', 'Lodgify', 'Feratel', 'SALTO / Immer AG'].map((p) => <span class="chip">{p}</span>)}<span class="chip chip-soft">Anthropic (AI ranking)</span></div>
+    <div class="chips">{['Google Cloud', 'Stripe', 'Postmark', 'Supabase (Zurich)', 'Sentry (EU region)', 'Lodgify', 'Feratel', 'SALTO / Immer AG'].map((p) => <span class="chip">{p}</span>)}<span class="chip chip-soft">Anthropic (AI ranking)</span></div>
     <p class="proc-note">dataCycle and the weather source receive no personal data.</p>
   </div>
 </div>

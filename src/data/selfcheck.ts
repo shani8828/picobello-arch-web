@@ -335,7 +335,7 @@ export const groups: CheckGroup[] = [
       {
         "id": "F7",
         "check": "Data processing agreements in place with every processor",
-        "how": "List: Google Cloud, Cloudflare, Stripe, Postmark, Sentry, Lodgify, Feratel, SALTO / Immer AG",
+        "how": "List: Google Cloud, Stripe, Postmark, Sentry, Lodgify, Feratel, SALTO / Immer AG",
         "by": "M5"
       }
     ]
@@ -460,7 +460,7 @@ export const groups: CheckGroup[] = [
       },
       {
         "id": "I8",
-        "check": "2FA on every admin account: Google Cloud, Cloudflare, GitHub, Stripe, Postmark",
+        "check": "2FA on every admin account: Google Cloud, GitHub, Stripe, Postmark",
         "how": "Check each account",
         "by": "M4"
       },
