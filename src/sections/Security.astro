@@ -128,8 +128,8 @@ const cellText = (p: P) => (p === 'Y' ? 'Yes' : p === 'R' ? 'Read' : p === '-' ?
   </Figure>
   <div class="processors">
     <span class="eyebrow">Processors with data processing agreements</span>
-    <div class="chips">{['Google Cloud', 'Stripe', 'Postmark', 'Supabase (Zurich)', 'Sentry (EU region)', 'Lodgify', 'Feratel', 'SALTO / Immer AG'].map((p) => <span class="chip">{p}</span>)}<span class="chip chip-soft">Anthropic (AI ranking)</span></div>
-    <p class="proc-note">dataCycle and the weather source receive no personal data.</p>
+    <div class="chips">{['Google Cloud', 'Stripe', 'Postmark', 'Supabase (Zurich)', 'Sentry (EU region)', 'Lodgify', 'Feratel', 'SALTO / Immer AG'].map((p) => <span class="chip">{p}</span>)}<span class="chip chip-soft">AI provider (any, with DPA; today Anthropic)</span></div>
+    <p class="proc-note">dataCycle, the regional websites and the weather source receive no personal data.</p>
   </div>
 </div>
 
@@ -141,7 +141,7 @@ const cellText = (p: P) => (p === 'Y' ? 'Yes' : p === 'R' ? 'Read' : p === '-' ?
     <li><b>An agent acts as a person</b> with exactly that person's rights in the matrix above. No agent-only back door.</li>
     <li><b>Quote, then confirm.</b> Writes that cost money or change a stay: the agent may quote, the person confirms or pays in our app.</li>
     <li><b>Audited and limited.</b> Every tool call in the audit log with via = agent; rate limits per person and tool.</li>
-    <li><b>Data, not instructions.</b> Text from dataCycle or guest messages never steers the agent; tools accept typed parameters only. Voice memos (later) are deleted after transcription.</li>
+    <li><b>Data, not instructions.</b> Text from dataCycle, website pages or guest messages never steers the agent; tools accept typed parameters only. Voice memos (later) are deleted after transcription.</li>
   </ul>
 </div>
 

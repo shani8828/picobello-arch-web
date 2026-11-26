@@ -30,7 +30,7 @@ const deps: [string, string, number][] = [
   ['Real fee values and texts for emails', '30 Nov', 2],
   ['VAT rates and which guests have a different rate', '30 Nov', 2],
   ['Per house: Lodgify booking widget code, website texts and photos, domain', '30 Nov', 2],
-  ['AI provider account (Anthropic)', '30 Nov', 2],
+  ['AI provider account (any provider)', '30 Nov', 2],
   ['Archipex sample export; list of writable Lodgify fields', '14 Dec', 3],
   ['Image usage rights (both tourism offices)', '14 Dec', 3],
   ['Production keys for all systems', '28 Dec', 3],
@@ -41,6 +41,7 @@ const deps: [string, string, number][] = [
   ['Feratel API access (Picobello sets it up)', '25 Jan', 3],
   ['SALTO / Immer AG API access + test site; emergency phone number and key-box codes', '1 Mar', 3],
   ['Who takes over chats from the AI, and when', '15 Mar', 3],
+  ['List of regional websites; written OK from the tourism offices to read them', '12 Apr', 3],
 ];
 const regional: [string, string][] = [
   ['by 10 Nov', 'dataCycle test access, API study, list of categories (vision step 1)'],
@@ -49,6 +50,8 @@ const regional: [string, string][] = [
   ['14 Dec-5 Jan', 'Test at the Lenk in Picobello\'s apartments (vision step 2): rain, Gulf family, fresh snow; insights events. Fallback score first, weather and AI from ~21 Dec'],
   ['10 Jan', 'Phase 1a live; the feed is still behind the flag'],
   ['15-31 Jan (P1)', 'Feed in the Guest App for all guests (vision step 3), then evaluation and Saanenland'],
+  ['26 Apr-30 May (R)', 'Own web agent replaces dataCycle as the source: sources, polite fetcher, structured data, AI extraction, review; last week side by side with dataCycle'],
+  ['from 31 May', 'Switch per region to the web agent (Lenk first); dataCycle adapter removed in June'],
 ];
 
 const weeks: { w: string; d: string; m?: string; groups: [string, string[]][] }[] = [
@@ -102,6 +105,11 @@ const weeks: { w: string; d: string; m?: string; groups: [string, string[]][] }[
     ['P4 SALTO (15 Mar-4 Apr)', ['Badges and dispenser process', 'Check-in and guest cards tested on existing apartments from March']],
     ['P5 Chat + full test (5-24 Apr)', ['Chat in the Guest App: AI answers, handover to a person in the Back Office (target April; earlier if time allows)', 'Full journey on existing apartments with real bookings; M7 sign-off on 24 Apr']],
   ] },
+  { w: 'R', d: '26 Apr-30 May · own regional web agent (Phase 2, first; earlier only if nothing else is open)', groups: [
+    ['R1 Sources + fetcher (26 Apr-7 May)', ['Sources page in the Back Office; polite fetcher: robots.txt, rate limit, conditional GET, page hash', 'Structured data (JSON-LD, iCal, RSS); worker job regional.crawl; items with source web']],
+    ['R2 AI extraction (10-21 May)', ['AI extraction into the fixed schema, merge and de-duplication, translation', 'Review state for new sources, run reports, status on the Integrations page']],
+    ['R3 Side by side + switch (24-30 May)', ['One week next to dataCycle at the Lenk, coverage compared, fixes', 'Switch per region from 31 May; dataCycle adapter removed in June']],
+  ] },
 ];
 
 const dod = [
@@ -130,13 +138,14 @@ const golive: { t: string; d: string; tone: string; items: string[] }[] = [
     'Extensions with room choice, guest detail edits, late check-in / check-out',
     'SALTO badges and the dispenser process',
     'Chat: AI answers, handover to a person (target April, earlier if time allows)',
-    '"Today" regional feed for guests',
+    '"Today" regional feed for guests (on dataCycle until the web agent switch)',
     'Full test on existing holiday apartments with real bookings',
   ] },
   { t: 'Later', d: 'Phase 2 · from May 2027', tone: 'later', items: [
     'Accounting settlement: owner statements, payouts, bank import, Bexio, VAT report, tourist-tax reconciliation, ZWG report',
     'Repairs: tradespeople, caretaker, reporting broken things, approvals + DocuSign (earlier if time allows)',
     'WhatsApp, cleaning (PicobelloAI); partner offers (ski pass, half board), reviews',
+    'Own regional web agent replacing dataCycle (26 Apr-30 May, first in Phase 2)',
     'MCP server and voice requests (architecture ready now)',
     'Not needed: snow and ice forecast, automatic winter service orders (later or never)',
   ] },
@@ -164,7 +173,7 @@ const urgLabel = ['', 'by mid-Nov', 'by early Dec', 'mid-Dec or later'];
 </div>
 
 <div class="block">
-  <h3 class="block-title">Regional content track (dataCycle) · in parallel</h3>
+  <h3 class="block-title">Regional content track (dataCycle, then own web agent) · in parallel</h3>
   <p class="block-sub">From the dataCycle vision, run as lanes inside the waves. It never gates Phase 1a and is the first thing to move if a wave runs late. Agents / MCP: tool-registry discipline now (module actions), built after go-live.</p>
   <div class="table-wrap">
     <table class="data">

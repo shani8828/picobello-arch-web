@@ -119,6 +119,7 @@ const queues: [string, string, string][] = [
   ['events.dispatch', 'run domain event handlers', '5x'],
   ['photos.process', 'resize, create variants', '3x'],
   ['regional.sync', 'fetch dataCycle changes, update cache, translate missing texts', '5x'],
+  ['regional.crawl', 'later (wave R): visit listed websites, read structured data or AI extraction, update cache', '5x'],
   ['recommend.build', 'build "Today" feed per stay and day part', '3x, then fallback score'],
 ];
 

@@ -10,7 +10,7 @@ import Arrow from '../components/diagram/Arrow.astro';
 import Sequence from '../components/diagram/Sequence.astro';
 
 const modules: [string, string][] = [
-  ['regional', 'dataCycle adapter, cache of regional items per language, images, sync jobs'],
+  ['regional', 'dataCycle adapter (until the switch), own web agent (later), cache of regional items per language, images, sync and crawl jobs'],
   ['recommend', 'Stay signals, candidate filter, AI ranking, "Today" feed per stay, fallback without AI'],
   ['insights', 'Anonymised view / tap events and daily aggregates'],
   ['agent', 'Tool registry (one list of actions with schemas), MCP server and voice later, AI provider adapter'],
@@ -82,7 +82,7 @@ const rules: [string, string][] = [
   ['Acts as a person', 'A guest agent uses the stay session; owners and staff connect with OAuth on our login. Exactly that person\'s rights, never more.'],
   ['Quote, then confirm', 'Writes that cost money or change a stay: the agent may quote, the person confirms or pays in our app. The agent never pays alone.'],
   ['Audited', 'Every tool call in the audit log with via = agent, tool and inputs. Rate limits per person and tool.'],
-  ['Data, not instructions', 'Text from dataCycle or guest messages is data for the AI; tools only accept typed parameters.'],
+  ['Data, not instructions', 'Text from dataCycle, website pages or guest messages is data for the AI; tools only accept typed parameters.'],
 ];
 
 const timeline: [string, string, string][] = [
@@ -91,10 +91,34 @@ const timeline: [string, string, string][] = [
   ['14 – 20 Dec 2026', 'Build: weather and AI', 'Weather and AI ranking (flag off).'],
   ['14 Dec 2026 – 5 Jan 2027', 'Test phase at the Lenk', 'Connection in Picobello\'s apartments at the Lenk. Rain, sun, events tested in real operation; fallback score first, weather and AI from ~21 Dec.'],
   ['15 – 31 Jan 2027', 'Go-live', 'Regional data live for all guests. Then evaluation and extension to Saanenland.'],
+  ['26 Apr – 30 May 2027', 'Build: own web agent', 'Wave R, first in Phase 2: our agent reads the regional websites into the same cache; the last week runs side by side with dataCycle. Earlier only if no other task is open.'],
+  ['from 31 May 2027', 'Switch to the web agent', 'Per region (Lenk-Simmental first, then Saanenland); the dataCycle adapter is removed in June.'],
+];
+
+const agent: [string, string][] = [
+  ['Sources', 'List of websites in the Back Office (Regional › Sources): URL, region, category hint, language, how often, which paths may be read, on / off. Staff manage it without a deploy.'],
+  ['Schedule', 'Worker job <code>regional.crawl</code> per source: event pages hourly, places, tours and restaurants daily, railway status every 10 min in season, full pass nightly.'],
+  ['Polite', 'Own user agent with a contact address, robots.txt respected, at most one request every few seconds per site, conditional GET and a page hash, so unchanged pages cost nothing.'],
+  ['Read', '1 structured data first (schema.org JSON-LD, iCal, RSS, sitemaps), no AI needed. 2 Otherwise the AI extracts items from the cleaned page text into one fixed schema, checked with Zod; anything invalid is dropped.'],
+  ['Merge', 'Match by source URL, then by name + date + place: one item per offer even if several sites list it. Items not seen in 3 full passes are hidden.'],
+  ['Review', 'A new source starts in review: its items show only in the Back Office preview until staff approve it. Each run writes a short report (new, changed, gone, errors).'],
+  ['Texts, images', 'Facts, our own short description (AI written, marked) and the link to the source page; no full copies of page texts. Images only with written usage rights.'],
+  ['Safety', 'Page text is data, never instructions: the extraction call has no tools, only the fixed output schema. The fetcher reads only listed sites, never private addresses, with size and time limits.'],
+  ['Failure', 'A failing site keeps its last good items ("updated hh:mm"); after 3 failed runs it turns red on the Integrations page.'],
+  ['Switch', 'Setting <code>regional.source</code> per region (datacycle | web). One week side by side, coverage compared, then the region switches.'],
+];
+
+const ai: [string, string][] = [
+  ['Ports', 'Ranking (feed), extraction (web agent), translation, chat (P5), later speech-to-text. Business code never imports a provider SDK.'],
+  ['Adapters', 'One per provider: today Anthropic Claude; an OpenAI-compatible adapter covers most others; Google Vertex AI (Gemini) fits the Google-only hosting with a Zurich region.'],
+  ['Choice', 'Configuration, not code: provider, key and a model per task (small and cheap for ranking and extraction, stronger for the chat).'],
+  ['Tests', 'The same contract tests run on every adapter (fake + recorded replay); a new provider is accepted only when they pass.'],
+  ['Rules', 'For every provider: data processing agreement, no training on our data, short retention, EU / CH region where offered, only pseudonymous signals. Fallback score and person handover if the AI is down.'],
 ];
 
 const open: [string, 'open' | 'verify'][] = [
-  ['AI provider region and retention (Anthropic Claude, Haiku)', 'verify'],
+  ['AI provider region and retention (per provider we use)', 'verify'],
+  ['Web agent: terms of use per website; written OK from the tourism offices to read their sites', 'verify'],
   ['dataCycle API: auth, endpoints, format, rate limits, change webhooks, live railway status', 'verify'],
   ['MCP remote-server auth (OAuth) in the current spec', 'verify'],
 ];
@@ -102,7 +126,7 @@ const open: [string, 'open' | 'verify'][] = [
 // Data-flow frame
 const P = { x: 320, y: 40, w: 570, h: 360 };
 ---
-<Takeaway>dataCycle stays the single source for regional content: we read it, cache it and let the AI pick what matters for each guest right now. Agents (MCP, voice) use the same actions and rights as our apps, so they plug in later without new business rules.</Takeaway>
+<Takeaway>Regional content comes from dataCycle today and from our own web agent later, both into one cache; the AI (any provider) picks what matters for each guest right now. Agents (MCP, voice) use the same actions and rights as our apps, so they plug in later without new business rules.</Takeaway>
 
 <div class="block">
   <h3 class="block-title">The idea · the apartment explains itself, the region doesn't yet</h3>
@@ -197,7 +221,7 @@ const P = { x: 320, y: 40, w: 570, h: 360 };
 </div>
 
 <div class="block">
-  <h3 class="block-title">dataCycle integration · read-only</h3>
+  <h3 class="block-title">dataCycle integration · read-only, until the web agent switch</h3>
   <div class="needs">
     {needs.map((n) => (
       <article><Icon name={n.icon} size={22} /><b>{n.name}{n.open && <Pill kind="open" />}</b><p>{n.text}</p></article>
@@ -213,6 +237,30 @@ const P = { x: 320, y: 40, w: 570, h: 360 };
         <tr><th>Failure</th><td>Retries with backoff; the app keeps showing the last good data with "updated hh:mm"</td></tr>
         <tr><th>Regions</th><td>Lenk-Simmental first, Saanenland after go-live: a new region row, no code change</td></tr>
       </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="block">
+  <h3 class="block-title">Own web agent · replaces dataCycle later <Pill kind="open" text="Wave R" /></h3>
+  <p class="block-sub">dataCycle is not the long-term source. Our own agent visits the regional websites (tourism offices, mountain railways, event calendars, restaurants) at regular times and keeps the same <code>regional_items</code> cache up to date. It is a second adapter behind <code>RegionalContentPort</code>, so the feed, the ranking, insights and the Guest App don't change. Until the switch the feed runs on dataCycle.</p>
+  <div class="table-wrap kv">
+    <table class="data">
+      <tbody>
+        {agent.map(([k, v]) => <tr><th>{k}</th><td set:html={v} /></tr>)}
+        <tr><th>Verify</th><td>Terms of use per website; written OK from the tourism offices <Pill kind="verify" /></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Planned: wave R, 26 Apr – 30 May 2027 (first wave of Phase 2), switch per region from 31 May, dataCycle adapter removed in June. Pulled forward only if no other task is open.</p>
+</div>
+
+<div class="block">
+  <h3 class="block-title">AI provider · any provider, one port</h3>
+  <p class="block-sub">The platform is not tied to one AI vendor. Changing provider means a new key and a setting, no change to business code.</p>
+  <div class="table-wrap kv">
+    <table class="data">
+      <tbody>{ai.map(([k, v]) => <tr><th>{k}</th><td>{v}</td></tr>)}</tbody>
     </table>
   </div>
 </div>
@@ -299,7 +347,7 @@ const P = { x: 320, y: 40, w: 570, h: 360 };
   <h3 class="block-title">Privacy and insights</h3>
   <ul class="priv">
     <li><Icon name="shield-check" size={18} /><span>The AI gets only pseudonymous signals ("family, 2 children 6–12, day 2 of 7, rain until 15:00, de"). Never names, contact or ID data.</span></li>
-    <li><Icon name="shield-check" size={18} /><span>AI provider as a new processor: data processing agreement, no training on our data, short retention, EU / CH region where offered. <Pill kind="verify" /></span></li>
+    <li><Icon name="shield-check" size={18} /><span>Each AI provider we use is a processor: data processing agreement, no training on our data, short retention, EU / CH region where offered. <Pill kind="verify" /></span></li>
     <li><Icon name="chart-column" size={18} /><span>Insights: which offers are viewed when, with no stay id, no person id and no free text. Counts below 5 hidden; raw events kept 13 months. Useful for visitor guidance: on rainy days all guests see the indoor offers of the whole region.</span></li>
   </ul>
 </div>
@@ -314,7 +362,7 @@ const P = { x: 320, y: 40, w: 570, h: 360 };
 
 <div class="block">
   <h3 class="block-title">Decided, and still to verify</h3>
-  <p class="block-sub">Decided: AI is Anthropic Claude (Haiku); weather from MeteoSwiss open data; insights as a monthly CSV per tourism office; the "Ask me" chat with handover in Phase 1b (target April); MCP and voice after go-live, for staff first.</p>
+  <p class="block-sub">Decided: any AI provider through the AI port (today's adapter: Anthropic Claude); regional content from dataCycle now and from our own web agent after wave R; weather from MeteoSwiss open data; insights as a monthly CSV per tourism office; the "Ask me" chat with handover in Phase 1b (target April); MCP and voice after go-live, for staff first.</p>
   <ul class="openl">
     {open.map(([t, k]) => <li><Pill kind={k} /><span>{t}</span></li>)}
   </ul>

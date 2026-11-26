@@ -95,7 +95,7 @@ const tables: { m: string; rows: [string, string][] }[] = [
     ['import_runs', 'id, source (archipex), file_key, status, report, applied_at, applied_by'],
   ] },
   { m: 'regional · recommend · insights', rows: [
-    ['regional_items', 'id, source (datacycle), source_id, region, category, name + text per language (machine translations flagged), geo, opening_hours, valid_from/to, tags, image_urls, live_status, source_updated_at, synced_at, active'],
+    ['regional_items', 'id, source (datacycle; later web), source_id, source_url, region, category, name + text per language (machine translations flagged), geo, opening_hours, valid_from/to, tags, image_urls, live_status, source_updated_at, synced_at, active'],
     ['regional_sync_runs', 'id, started_at, finished_at, mode (changes | full), counts, status, last_error'],
     ['weather_snapshots', 'id, house_id, for_date, day_part, summary, temp_c, precip, snow_cm, fetched_at'],
     ['stay_feeds', 'id, stay_id, for_date, day_part, signals (no personal data), sections (headings + item ids + reasons), method (ai | fallback), model, created_at'],
