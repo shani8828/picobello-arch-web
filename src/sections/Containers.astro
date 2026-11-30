@@ -13,7 +13,7 @@ const containers: [string, string, string, string][] = [
   ['3', 'Guest App', 'React PWA (static files)', 'Firebase Hosting'],
   ['4', 'API', 'Node.js 22 + Hono', 'Google Cloud Run (Zurich)'],
   ['5', 'Worker', 'Node.js 22 (same code)', 'Google Cloud Run (Zurich)'],
-  ['6', 'Database', 'PostgreSQL 16', 'Supabase (Zurich), plain Postgres only'],
+  ['6', 'Database', 'PostgreSQL 16', 'Cloud SQL (Zurich), private address only'],
   ['7', 'File storage', 'Object storage', 'Google Cloud Storage (Zurich)'],
   ['8', 'Job queue', 'pg-boss (tables in Postgres)', 'inside the Database'],
   ['9', 'Scheduler', 'Cloud Scheduler', 'GCP (Zurich) → calls API'],
@@ -116,7 +116,7 @@ const events: [string, string, string][] = [
       </g>
       <Icon name="database" size={22} x={456} y={426} class="bx-icon" />
       <text x="488" y="443" class="bx-title">Database</text>
-      <text x="488" y="463" class="bx-sub">PostgreSQL 16 · Supabase Zurich</text>
+      <text x="488" y="463" class="bx-sub">PostgreSQL 16 · Cloud SQL Zurich</text>
       <rect x="456" y="490" width="288" height="60" rx="8" fill="var(--sun-50)" stroke="var(--sun-500)" />
       <text x="472" y="515" class="bx-title small">Job queue · pg-boss</text>
       <text x="472" y="536" class="bx-sub">tables inside the database</text>

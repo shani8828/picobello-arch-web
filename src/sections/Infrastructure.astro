@@ -14,7 +14,7 @@ const setup: [string, string, string][] = [
   ['API', 'Cloud Run "api"', 'min 1 instance (no cold start), max 10, 1 vCPU, 512 MB'],
   ['Worker', 'Cloud Run "worker"', 'min 1, max 3, always-on CPU'],
   ['Load balancer', 'Global external Application LB + serverless NEG', 'api.picobello.ch, managed TLS, Cloud Armor (WAF, rate limits)'],
-  ['Database', 'Supabase PostgreSQL 16 (Zurich)', 'small compute, grows with need; TLS, session pooler, our own roles; point-in-time restore add-on; only the backend\'s fixed IP may connect'],
+  ['Database', 'Cloud SQL PostgreSQL 16 (Zurich)', '2 vCPU / 8 GB, standby in a second zone (production); private address only, reached through the Cloud SQL connector; our own roles; point-in-time restore, backups in Zurich'],
   ['Files', 'Cloud Storage (Zurich)', 'buckets: listing-photos, documents (private), backups'],
   ['Secrets', 'Secret Manager', 'per environment'],
   ['Cron', 'Cloud Scheduler (Zurich)', 'calls /internal/cron/*'],
@@ -75,7 +75,7 @@ const checklist1b = [
 ];
 
 const costs: [string, string][] = [
-  ['Supabase Pro + compute + point-in-time restore', '60–150'],
+  ['Cloud SQL production (standby zone, point-in-time restore)', '250–350'],
   ['Cloud Run api + worker (min 1)', '40–80'],
   ['Load balancer + Cloud Armor', '25–40'],
   ['Storage, logging, scheduler', '10–20'],
@@ -89,7 +89,7 @@ const costs: [string, string][] = [
 
 <div class="block">
   <h3 class="block-title">Deployment</h3>
-  <Figure label="Deployment: users reach Firebase Hosting for app code and the Google Cloud load balancer for the API; inside Google Cloud Zurich, Cloud Run api and worker, storage, scheduler and secrets; the database on Supabase in Zurich" minWidth={960}>
+  <Figure label="Deployment: users reach Firebase Hosting for app code and the Google Cloud load balancer for the API; inside Google Cloud Zurich, Cloud Run api and worker, storage, scheduler, secrets and the Cloud SQL database on a private network" minWidth={960}>
     <svg viewBox="0 0 1200 560" xmlns="http://www.w3.org/2000/svg">
       <Box x={20} y={40} w={270} h={90} title="Firebase Hosting CDN" sub={['3 frontends, static', 'admin / owner / guest']} icon="cloud" variant="ext" />
       <Box x={20} y={240} w={170} h={90} title="Users" sub={['guests, owners,', 'staff']} icon="users" variant="ext" />
@@ -107,8 +107,8 @@ const costs: [string, string][] = [
       <Box x={800} y={240} w={212} h={90} title="Cloud Run: worker" sub={['min 1 · max 3', 'always-on CPU']} icon="workflow" variant="app" />
       <Box x={345} y={344} w={150} h={66} title="Logging" sub="+ Monitoring" icon="activity" />
       <rect x="580" y="440" width="300" height="108" rx="16" class="grp" />
-      <text x="600" y="462" class="grp-label">Supabase · Zurich</text>
-      <Box x={600} y={472} w={260} h={66} title="Postgres 16" sub={['TLS · session pooler · PITR']} icon="database" />
+      <text x="600" y="462" class="grp-label">Cloud SQL · private network</text>
+      <Box x={600} y={472} w={260} h={66} title="Postgres 16" sub={['standby zone · PITR']} icon="database" />
 
       <Arrow d="M190 285 H345" label="HTTPS" lx={268} ly={275} />
       <Arrow d="M540 285 H580" />
@@ -167,9 +167,9 @@ const costs: [string, string][] = [
         <div><span class="tv">99.9<small>%</small></span><span class="tl">monthly target</span></div>
       </div>
       <ul class="list compact">
-        <li>Supabase daily backups + point-in-time restore add-on.</li>
+        <li>Cloud SQL daily backups (30, in Zurich) + point-in-time restore.</li>
         <li>Monthly pg_dump to a locked bucket, kept 10 years (accounting records).</li>
-        <li>Restore test every quarter on staging. Cloud Run across zones in Zurich; Supabase Pro has no automatic database failover, so an outage is solved by Supabase or a restore (RTO 4 h).</li>
+        <li>Restore test every quarter on staging. Cloud Run across zones in Zurich; the database fails over to its standby zone by itself, a restore is needed only for wrong data (RTO 4 h).</li>
         <li>Runbooks: integration down, failed payment applied, restore database, rotate a key, lock a guest link.</li>
       </ul>
     </div>

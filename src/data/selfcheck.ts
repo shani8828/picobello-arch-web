@@ -455,7 +455,7 @@ export const groups: CheckGroup[] = [
       {
         "id": "I7",
         "check": "Database not reachable from the internet",
-        "how": "Supabase network restrictions allow only the backend's fixed outgoing IP; TLS required; a connection from elsewhere fails",
+        "how": "Cloud SQL has only a private address; Cloud Run reaches it through the private network and the Cloud SQL connector (IAM + encryption); a connection from elsewhere fails",
         "by": "M4"
       },
       {

@@ -24,13 +24,14 @@ const deps: [string, string, number][] = [
   ['dataCycle test access + API docs', '10 Nov', 1],
   ['Domain / DNS access (picobello.ch)', '15 Nov', 1],
   ['Lodgify API key + test property', '16 Nov', 1],
-  ['Google Cloud project and billing; Supabase project (Zurich, Pro + PITR)', '~20 Nov', 1],
+  ['Google Cloud project and billing (the database runs in it: Cloud SQL, Zurich)', '~20 Nov', 1],
   ['Worked contract examples (own-use rules)', '20 Nov', 1],
   ['Production Google Cloud project', '30 Nov', 2],
   ['Real fee values and texts for emails', '30 Nov', 2],
-  ['VAT rates and which guests have a different rate', '30 Nov', 2],
+  ['VAT and settlement: answers from the accountant (journal findings)', 'early Dec', 2],
   ['Per house: Lodgify booking widget code, website texts and photos, domain', '30 Nov', 2],
   ['AI provider account (any provider)', '30 Nov', 2],
+  ['Channel test property: its own Lodgify, Airbnb and Booking.com accounts', '11 Dec', 2],
   ['Archipex sample export; list of writable Lodgify fields', '14 Dec', 3],
   ['Image usage rights (both tourism offices)', '14 Dec', 3],
   ['Production keys for all systems', '28 Dec', 3],
@@ -76,18 +77,22 @@ const weeks: { w: string; d: string; m?: string; groups: [string, string[]][] }[
     ['Lodgify write + regional', ['Own-use block in the test property within 5 minutes; failure → retry + alert', 'Regional feed on real dataCycle data (flag off)']],
   ] },
   { w: 'WD', d: '23-27 Nov · first deploy: staging (in parallel to W4)', groups: [
-    ['Before', ['Database host chosen (~20 Nov); Google Cloud staging project (with Firebase Hosting), GitHub environments, Sentry']],
+    ['Before', ['Google Cloud staging project with the database in it (Cloud SQL, private address), Firebase Hosting, GitHub environments, Sentry']],
     ['Deploy', ['One Dockerfile, one image: api, worker, migrate job; Workload Identity Federation', 'Merge to main deploys to staging; every first-deploy problem fixed here']],
   ] },
   { w: 'W5', d: '30 Nov-11 Dec · ledger, VAT, messaging, websites', m: 'M3', groups: [
-    ['Ledger complete', ['Every channel booking and owner charge posts balanced entries; nightly balance check; reconciliation list', 'VAT rates from settings, never in code: a default per kind, a different rate per guest where needed, each from a date; the rate used is stored on every entry']],
+    ['Ledger complete', ['Every channel booking and owner charge posts balanced entries; nightly balance check; reconciliation list', 'VAT rates from settings, never in code: a default per kind, a different rate per guest where needed, each from a date; the rate used is stored on every entry', 'VAT is not decided yet: the journal is fixed only after the answers from the accountant (tourist tax only where Lodgify charged it, lodging levy inside the nightly rate, Booking.com VAT line, unmapped lines); the tax logic stays unchanged until then']],
     ['Emails, Back Office, websites', ['Emails DE/EN through messaging; Today view', 'One landing page per house with its own Lodgify booking widget, on staging']],
   ] },
   { w: 'W6', d: '30 Nov-16 Dec · production platform (in parallel to W5)', groups: [
-    ['Production infrastructure', ['Database HA, load balancer, Cloud Armor, certificates', 'Production deploy with approval; ZAP workflow; staging applied 7-9 Dec, production 14-16 Dec']],
+    ['Production infrastructure', ['Database on Cloud SQL Zurich: private address only, standby in a second zone, point-in-time restore, backups in Zurich (written in Terraform, applied with the Google Cloud access)', 'Load balancer, Cloud Armor, certificates', 'Production deploy with approval; ZAP workflow; staging applied 7-9 Dec, production 14-16 Dec']],
+  ] },
+  { w: 'CT', d: 'by 18 Dec · channel test on one real property (within 5 working days after the accounts)', groups: [
+    ['Every price part on every channel', ['One property with its own Lodgify, Airbnb and Booking.com accounts', 'Nightly rate, cleaning, laundry, tourist tax and lodging levy: what arrives on each channel, compared with Picobello']],
+    ['Writing to a connected apartment', ['First price push and owner block on an apartment connected to Airbnb and Booking.com (until now only on the test account)', 'Findings feed the journal fixes and the listings']],
   ] },
   { w: 'W7', d: '14-20 Dec · Apartments, Archipex, regional AI', m: 'M4', groups: [
-    ['Apartments + Archipex', ['Listing editor, photo pipeline, per-field sync; copy + confirm', 'Archipex trial import on staging']],
+    ['Apartments + Archipex', ['Listing editor, photo pipeline, per-field sync; copy + confirm', 'The 22 listings on Airbnb and Booking.com are entered, connected and tested by Picobello', 'Archipex trial import on staging']],
     ['Platform + regional', ['Production checks; first ZAP scan (Back Office, Owner Portal)', 'Weather and AI ranking (flag off)']],
   ] },
   { w: 'W8', d: '14 Dec-4 Jan · hardening and go-live readiness', m: 'M5', groups: [
@@ -127,8 +132,9 @@ const golive: { t: string; d: string; tone: string; items: string[] }[] = [
     'Owner Portal: login, calendar, quota, bookings for themselves and for friends (friends link) with the contract rules, change / cancel the bookings they made with fee, account balance',
     'Friends\' costs charged to the owner account until in-app payment',
     'Back Office: Today, stays, calendar, owners, settings, users, integrations, audit log',
-    'Apartments tab: listing content per channel, sync to Lodgify',
-    'Ledger: every booking and owner charge from the first live booking; VAT rates configurable, per guest where needed',
+    'Apartments: one page per apartment with its listing; channel listings entered by Picobello; cleaning fee set by hand in Lodgify and Booking.com',
+    'Ledger: every booking and owner charge from the first live booking; VAT rates configurable, per guest where needed; journal fixed after the accountant',
+    'Channel test passed: every price part arrives correctly on Airbnb and Booking.com',
     'Archipex import at cutoff 31.12; owner emails; security self-check',
   ] },
   { t: 'Before the first stays', d: 'ready by 24 Apr · first stays 1 May', tone: 'next', items: [
@@ -163,7 +169,19 @@ const slips = [
 const urg = ['', 'urgent', 'soon', 'later'];
 const urgLabel = ['', 'by mid-Nov', 'by early Dec', 'mid-Dec or later'];
 ---
-<Takeaway>Bookings go live on Sunday 10 January 2027, built locally first and in waves that each end in something Picobello can see working; staging is online by the end of November. The guest journey follows by 24 April, when online check-in opens for the first stays on 1 May, tested on real bookings before that.</Takeaway>
+<Takeaway>Bookings go live on Sunday 10 January 2027, built locally first and in waves that each end in something Picobello can see working; staging follows as soon as the Google Cloud access arrives. Before go-live, a channel test on one real property checks every price part on Airbnb and Booking.com. The guest journey follows by 24 April, when online check-in opens for the first stays on 1 May, tested on real bookings before that.</Takeaway>
+
+<div class="block">
+  <h3 class="block-title">What has to work first for go-live</h3>
+  <ol class="list order">
+    <li><b>Channel test</b> with one real property: every price part on Lodgify, Airbnb and Booking.com (by 18 Dec)</li>
+    <li><b>Settlement and VAT</b> with the accountant, then fix the journal</li>
+    <li><b>Listings correct</b>, bookings arrive in the platform, owners can reserve</li>
+    <li><b>Deploy to Google Cloud</b>, then the domain</li>
+    <li><b>Guest App</b> and the rest of Phase 1b, later</li>
+  </ol>
+  <p class="note">While the accounts, the accountant and Google Cloud are pending: design improvements and features planned for later.</p>
+</div>
 
 <div class="block">
   <h3 class="block-title">Gantt · waves from 5 Nov to 10 Jan, then Phase 1b</h3>

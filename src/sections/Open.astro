@@ -4,7 +4,7 @@
 import Pill from '../components/Pill.astro';
 
 const decided: [string, string, string][] = [
-  ['Database', 'Supabase (Zurich), plain Postgres only', '#d8'],
+  ['Database', 'Cloud SQL (Zurich), private address only', '#d8'],
   ['Rounding', 'to 5 Rappen at charge level, as a setting', '#logic'],
   ['Co-owned units', 'costs split by share, last Rappen by largest remainder', '#money'],
   ['High-season weeks', 'max 3 weeks, counted per high-season period', '#logic'],
@@ -57,7 +57,7 @@ const verify: { file: string; href: string; items: string[] }[] = [
     'MCP remote-server auth (OAuth) in the current spec',
     'Web agent: terms of use per website; written OK from the tourism offices',
   ] },
-  { file: 'Comparisons', href: '#d8', items: ['Supabase Zurich region', 'Neon data location (EU, not CH)', 'Supabase backup location (Zurich)', 'Supabase session pooler / IPv4 add-on for the pg-boss connection'] },
+  { file: 'Comparisons', href: '#d8', items: ['Neon data location (EU, not CH)', 'Cloud SQL backup location in the console after the first apply (Zurich)', 'Cloud SQL connector over the private address on the first apply'] },
   { file: 'Integrations · SALTO dispenser', href: '#integrations', items: ['Exact dispenser process with Immer AG'] },
 ];
 const verifyCount = verify.reduce((n, g) => n + g.items.length, 0);

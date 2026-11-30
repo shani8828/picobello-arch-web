@@ -111,8 +111,8 @@ const phase2 = ['cleaning_orders', 'tickets', 'ticket_events', 'quotes', 'approv
   <div class="grid grid-3">
     <article class="card fact">
       <h4 class="eyebrow">Choice</h4>
-      <p class="fact-title">PostgreSQL 16 on Supabase, Zurich</p>
-      <p>Plain Postgres only (no Supabase Auth, RLS, Storage). Our own roles, TLS, session pooler, point-in-time restore add-on, access only from the backend's fixed IP.</p>
+      <p class="fact-title">PostgreSQL 16 on Cloud SQL, Zurich</p>
+      <p>Private address only, reached through the Cloud SQL connector. Our own roles, encrypted connections, standby in a second zone, point-in-time restore, backups in Zurich.</p>
       <ul class="list compact">
         <li>Real ACID transactions, foreign keys, check and exclusion constraints</li>
         <li>JSONB for flexible parts, without a second database</li>
@@ -214,7 +214,7 @@ const phase2 = ['cleaning_orders', 'tickets', 'ticket_events', 'quotes', 'approv
     <div>
       <h3 class="block-title">Data protection</h3>
       <ul class="list">
-        <li>Encryption at rest (Supabase default) and in transit (TLS enforced).</li>
+        <li>Encryption at rest (Cloud SQL default) and in transit (encrypted connections only).</li>
         <li><code>id_document_no</code> stored only if legally required; kept 2 years from arrival (legal period), then deleted by the retention job</li>
         <li>Guest link tokens stored only as a hash.</li>
         <li>Consent stored separately from booking data.</li>
