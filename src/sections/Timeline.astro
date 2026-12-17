@@ -28,7 +28,6 @@ const deps: [string, string, number][] = [
   ['Worked contract examples (own-use rules)', '20 Nov', 1],
   ['Production Google Cloud project', '30 Nov', 2],
   ['Real fee values and texts for emails', '30 Nov', 2],
-  ['VAT and settlement: answers from the accountant (journal findings)', 'early Dec', 2],
   ['Per house: Lodgify booking widget code, website texts and photos, domain', '30 Nov', 2],
   ['AI provider account (any provider)', '30 Nov', 2],
   ['Channel test property: its own Lodgify, Airbnb and Booking.com accounts', '11 Dec', 2],
@@ -81,7 +80,7 @@ const weeks: { w: string; d: string; m?: string; groups: [string, string[]][] }[
     ['Deploy', ['One Dockerfile, one image: api, worker, migrate job; Workload Identity Federation', 'Merge to main deploys to staging; every first-deploy problem fixed here']],
   ] },
   { w: 'W5', d: '30 Nov-11 Dec · ledger, VAT, messaging, websites', m: 'M3', groups: [
-    ['Ledger complete', ['Every channel booking and owner charge posts balanced entries; nightly balance check; reconciliation list', 'VAT rates from settings, never in code: a default per kind, a different rate per guest where needed, each from a date; the rate used is stored on every entry', 'VAT is not decided yet: the journal is fixed only after the answers from the accountant (tourist tax only where Lodgify charged it, lodging levy inside the nightly rate, Booking.com VAT line, unmapped lines); the tax logic stays unchanged until then']],
+    ['Ledger complete', ['Every channel booking and owner charge posts balanced entries; nightly balance check; reconciliation list', 'VAT rates from settings, never in code: a default per kind, a different rate per guest where needed, each from a date; the rate used is stored on every entry', 'VAT is decided: the accountant confirmed the VAT logic of the journal as built']],
     ['Emails, Back Office, websites', ['Emails DE/EN through messaging; Today view', 'One landing page per house with its own Lodgify booking widget, on staging']],
   ] },
   { w: 'W6', d: '30 Nov-16 Dec · production platform (in parallel to W5)', groups: [
@@ -133,7 +132,7 @@ const golive: { t: string; d: string; tone: string; items: string[] }[] = [
     'Friends\' costs charged to the owner account until in-app payment',
     'Back Office: Today, stays, calendar, owners, settings, users, integrations, audit log',
     'Apartments: one page per apartment with its listing; channel listings entered by Picobello; cleaning fee set by hand in Lodgify and Booking.com',
-    'Ledger: every booking and owner charge from the first live booking; VAT rates configurable, per guest where needed; journal fixed after the accountant',
+    'Ledger: every booking and owner charge from the first live booking; VAT rates configurable, per guest where needed; journal confirmed by the accountant',
     'Channel test passed: every price part arrives correctly on Airbnb and Booking.com',
     'Archipex import at cutoff 31.12; owner emails; security self-check',
   ] },
@@ -175,12 +174,12 @@ const urgLabel = ['', 'by mid-Nov', 'by early Dec', 'mid-Dec or later'];
   <h3 class="block-title">What has to work first for go-live</h3>
   <ol class="list order">
     <li><b>Channel test</b> with one real property: every price part on Lodgify, Airbnb and Booking.com (by 18 Dec)</li>
-    <li><b>Settlement and VAT</b> with the accountant, then fix the journal</li>
+    <li><b>Settlement and VAT</b>: confirmed by the accountant, the journal stays as built</li>
     <li><b>Listings correct</b>, bookings arrive in the platform, owners can reserve</li>
     <li><b>Deploy to Google Cloud</b>, then the domain</li>
     <li><b>Guest App</b> and the rest of Phase 1b, later</li>
   </ol>
-  <p class="note">While the accounts, the accountant and Google Cloud are pending: design improvements and features planned for later.</p>
+  <p class="note">While the accounts and Google Cloud are pending: design improvements and features planned for later.</p>
 </div>
 
 <div class="block">
