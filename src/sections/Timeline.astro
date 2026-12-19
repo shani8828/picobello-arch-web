@@ -17,25 +17,25 @@ const milestones: [string, string, string][] = [
   ['M7', '24 Apr', 'Phase 1b ready: check-in and guest cards open for the first arrivals on 1 May; guest journey incl. badges tested on the existing holiday apartments'],
 ];
 
-// Needed-by dates (arch/15). No delivery status yet, so the colour shows
+// Needed-by dates (arch/15). 0 = delivered; for the rest the colour shows
 // urgency by date only.
 const deps: [string, string, number][] = [
   ['Tourist-tax mode per owner', '9 Nov', 1],
   ['dataCycle test access + API docs', '10 Nov', 1],
-  ['Domain / DNS access (picobello.ch)', '15 Nov', 1],
-  ['Lodgify API key + test property', '16 Nov', 1],
-  ['Google Cloud project and billing (the database runs in it: Cloud SQL, Zurich)', '~20 Nov', 1],
+  ['Domain / DNS access (picobello.ch)', '15 Nov', 0],
+  ['Lodgify API key + test property', '16 Nov', 0],
+  ['Google Cloud project and billing (the database runs in it: Cloud SQL, Zurich)', '~20 Nov', 0],
   ['Worked contract examples (own-use rules)', '20 Nov', 1],
-  ['Production Google Cloud project', '30 Nov', 2],
-  ['Real fee values and texts for emails', '30 Nov', 2],
+  ['Production Google Cloud project', '30 Nov', 0],
+  ['Real fee values and texts for emails', '30 Nov', 0],
   ['Per house: Lodgify booking widget code, website texts and photos, domain', '30 Nov', 2],
   ['AI provider account (any provider)', '30 Nov', 2],
-  ['Channel test property: its own Lodgify, Airbnb and Booking.com accounts', '11 Dec', 2],
+  ['Channel test property: its own Lodgify, Airbnb and Booking.com accounts', '11 Dec', 0],
   ['Archipex sample export; list of writable Lodgify fields', '14 Dec', 3],
   ['Image usage rights (both tourism offices)', '14 Dec', 3],
-  ['Production keys for all systems', '28 Dec', 3],
-  ['Archipex final export, staff list, owners\' real email addresses', '31 Dec', 3],
-  ['Final settings values', '4 Jan', 3],
+  ['Production keys for all systems', '28 Dec', 0],
+  ['Archipex final export, staff list, owners\' real email addresses', '31 Dec', 0],
+  ['Final settings values', '4 Jan', 0],
   ['Staff available for training', '6-8 Jan', 3],
   ['Stripe keys (test + live), TWINT activation', '15 Jan', 3],
   ['Feratel API access (Picobello sets it up)', '25 Jan', 3],
@@ -165,8 +165,8 @@ const slips = [
   'Archipex trial → W8 (final import on 31 Dec stays fixed)',
   'Phase 1b: chat → after April (a target, not a must); check-in, guest cards and badges by 24 Apr never move',
 ];
-const urg = ['', 'urgent', 'soon', 'later'];
-const urgLabel = ['', 'by mid-Nov', 'by early Dec', 'mid-Dec or later'];
+const urg = ['done', 'urgent', 'soon', 'later'];
+const urgLabel = ['delivered', 'by mid-Nov', 'by early Dec', 'mid-Dec or later'];
 ---
 <Takeaway>Bookings go live on Sunday 10 January 2027, built locally first and in waves that each end in something Picobello can see working; staging follows as soon as the Google Cloud access arrives. Before go-live, a channel test on one real property checks every price part on Airbnb and Booking.com. The guest journey follows by 24 April, when online check-in opens for the first stays on 1 May, tested on real bookings before that.</Takeaway>
 
@@ -231,11 +231,11 @@ const urgLabel = ['', 'by mid-Nov', 'by early Dec', 'mid-Dec or later'];
       <h3 class="block-title">Dependencies on Picobello</h3>
       <div class="table-wrap">
         <table class="data deps">
-          <thead><tr><th>Item</th><th>Needed by</th><th>Urgency</th></tr></thead>
+          <thead><tr><th>Item</th><th>Needed by</th><th>Status</th></tr></thead>
           <tbody>{deps.map(([a, b, u]) => <tr><td>{a}</td><td class="tnum nowrap">{b}</td><td><span class={`light l-${urg[u]}`}>{urgLabel[u]}</span></td></tr>)}</tbody>
         </table>
       </div>
-      <p class="note">Colour shows urgency by the date needed. A wave whose input is missing does not start; it moves, or starts on the fake path.</p>
+      <p class="note">Open items: the colour shows urgency by the date needed. A wave whose input is missing does not start; it moves, or starts on the fake path.</p>
     </div>
     <div>
       <h3 class="block-title">Definition of done · every task</h3>
@@ -306,6 +306,7 @@ const urgLabel = ['', 'by mid-Nov', 'by early Dec', 'mid-Dec or later'];
   td.nowrap { white-space: nowrap; }
   .light { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; white-space: nowrap; }
   .light::before { content: ""; width: 9px; height: 9px; border-radius: 50%; }
+  .l-done { color: var(--success-text); } .l-done::before { background: var(--success-vivid); }
   .l-urgent { color: var(--danger-text); } .l-urgent::before { background: var(--danger-vivid); }
   .l-soon { color: var(--warning-text); } .l-soon::before { background: var(--warning-vivid); }
   .l-later { color: var(--success-text); } .l-later::before { background: var(--success-vivid); }

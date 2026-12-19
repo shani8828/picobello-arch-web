@@ -49,6 +49,13 @@ const alerts: [string, string][] = [
   ['DB CPU > 80 % / storage > 80 %', 'email'],
 ];
 
+// confirmed as done; everything else stays open until it is checked on production
+const confirmed = new Set([
+  'Production keys from Picobello: Lodgify, Postmark',
+  'Units mapped to Lodgify properties',
+  'VAT settings reviewed by Picobello (defaults and guests with their own rate)',
+  'Settings (fees, rules) reviewed by Picobello',
+]);
 const checklist = [
   'Production keys from Picobello: Lodgify, Postmark',
   'Units mapped to Lodgify properties',
@@ -180,7 +187,7 @@ const costs: [string, string][] = [
   <div class="grid grid-2 infra-split">
     <div>
       <h3 class="block-title">Go-live checklist · Phase 1a, ~10 Jan 2027</h3>
-      <ul class="checklist">{checklist.map((c) => <li><span class="box" aria-hidden="true"></span>{c}</li>)}</ul>
+      <ul class="checklist">{checklist.map((c) => <li><span class:list={['box', { on: confirmed.has(c) }]} aria-hidden="true">{confirmed.has(c) && <Icon name="check" size={13} />}</span><span>{c}{confirmed.has(c) && <span class="sr-only"> (done)</span>}</span></li>)}</ul>
       <h3 class="block-title after-1b">Phase 1b · by 24 Apr 2027</h3>
       <ul class="checklist">{checklist1b.map((c) => <li><span class="box" aria-hidden="true"></span>{c}</li>)}</ul>
     </div>
@@ -260,6 +267,7 @@ const costs: [string, string][] = [
   .checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
   .checklist li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; font-size: 15.5px; line-height: 1.45; }
   .checklist .box { width: 18px; height: 18px; margin-top: 2px; border: 1.5px solid var(--line-strong); border-radius: 5px; background: var(--surface); }
+  .checklist .box.on { display: grid; place-items: center; background: var(--success-vivid); border-color: var(--success-vivid); color: #fff; }
   .block-title :global(.pill) { font-size: 12.5px; margin-left: 8px; vertical-align: 0.2em; }
   tr.total td { font-weight: 600; border-top: 2px solid var(--ink); }
 </style>
